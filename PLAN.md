@@ -75,4 +75,4 @@ The design in `design/` is the fourth, and the one the owner approved. These are
 ## Open
 
 - **Dark mode: later, and ready for it.** The owner asked on 24/12/2026 for it to be filed and for the theme to be able to take it at any time. So every colour is named by its job in `teme-theme.json` and nowhere else, which `tests/colours.mjs` holds to. To add it: put `tokens_dark` and `custom_tokens_dark` there (`tests/dark.json` is a trial set, checked on every page by the sweep), a `color_scheme` setting, and `<x-teme::scheme-switch>` in the menu. Until then, never add a dark set without the setting, because Teme would follow each reader's device at once.
-- **From the owner, for salusian.com:** its social addresses, the text of its About, Contact and policy pages, and its writers' names.
+- **Nothing is needed from the owner to use the theme.** Follow links are a Teme menu, and pages, writers, bios and the logo are set in Teme; the theme only draws them. With no logo it writes the site's name.
