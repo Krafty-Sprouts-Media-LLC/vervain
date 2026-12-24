@@ -5,6 +5,30 @@
     It works on the finished HTML, because what a plugin adds, such as an ad, is only there.
 --}}
 @php
+    // Only tags written the plain, normal way may be rewritten. A comment, a script and the like, and a tag with a < or >
+    // inside an attribute are set aside and put back as they were; at the first tag that isn't well formed, so is all
+    // the rest. Words in an attribute, such as a picture's, can then never be taken for a tag and come alive.
+    $attributes = '(?:\s++[^\s"\'<>=/]++(?:\s*+=\s*+(?:"[^"]*+"|\'[^\']*+\'|[^\s"\'<>=`]++))?+)*+\s*+/?+>';
+    $raw = 'script|style|textarea|title|noscript|iframe|xmp|noembed|noframes|plaintext';
+    $aside = [];
+    $sealed = preg_replace_callback(
+        '~<!--(?!-?>)(?:(?!--!?>).)*+-->'
+        .'|<('.$raw.')\b'.$attributes.'(?:(?!</\1|<!--).)*+</\1\s*+>'
+        .'|(?<tag></?(?!(?:'.$raw.')\b)[a-z][a-z0-9:-]*+'.$attributes.')'
+        .'|<[a-z/!?].*+~is',
+        function (array $m) use (&$aside): string {
+            if (($m['tag'] ?? '') !== '' && strpbrk(substr($m[0], 1, -1), '<>') === false) {
+                return $m[0];
+            }
+            $aside[] = $m[0];
+
+            return "\x02".(count($aside) - 1)."\x03";
+        },
+        str_replace(["\x02", "\x03"], '', $html),
+    );
+    $plain = $html;
+    $html = $sealed ?? '';
+
     $labels = 'Key (?:Insight|Point|Takeaway|Fact)s?|(?:Pro|Quick) Tip|Important Note|Common Mistake|Note|Warning|TL;DR'
         .'|Nota(?: importante)?|Dato (?:clave|curioso)|Punto clave|Consejo(?: práctico| importante| pro)?|Error común'
         .'|(?:Wichtiger |Sprachlicher )?Hinweis|Kernaussage|Praxistipp|Tipp|Häufiger Fehler|Wissenswert|Empfehlung'
@@ -38,5 +62,7 @@
             $parts[$i] = $opening.implode('', array_map(fn (string $q): string => '<details class="ask"><summary>'.preg_replace('~</h3>~', '</h3></summary>', $q, 1).'</details>', $asked));
         }
     }
+    // Text too odd to be read is shown as it came.
+    $text = $sealed === null ? $plain : preg_replace_callback('~\x02(\d+)\x03~', fn (array $m): string => $aside[(int) $m[1]] ?? '', implode('', $parts));
 @endphp
-<div class="prose">{!! implode('', $parts) !!}</div>
+<div class="prose">{!! $text ?? $plain !!}</div>

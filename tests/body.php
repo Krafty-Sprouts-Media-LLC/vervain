@@ -7,7 +7,7 @@ preg_match('/^@php$(.*?)^@endphp$/ms', $view, $code) === 1 || exit("body.blade.p
 $read = function (string $html) use ($code): string {
     eval($code[1]);
 
-    return implode('', $parts);
+    return $text ?? $plain;
 };
 $cases = [
     'a label in bold makes a note' => ['<p><strong>Key Insight:</strong> One bite rarely does it.</p>', '<p class="note"><strong>Key Insight<'],
@@ -25,6 +25,20 @@ $cases = [
     'one plain heading among them keeps all open' => ['<h2>FAQs</h2><h3>A?</h3><p>1</p><h3>Causes</h3><p>2</p>', '!details'],
     'questions inside a box stay as they are' => ['<h2>X</h2><div><h3>A?</h3><p>1</p></div><h3>B?</h3><p>2</p>', '!details'],
     'a table gets a frame to scroll in' => ['<table><tr><td>1</td></tr></table>', '<div class="scroll"><table><tr><td>1</td></tr></table></div>'],
+    'a table named in a picture\'s words is not a table' => [$bad = '<p><img src="a.jpg" alt="<table><img src=x onerror=alert(1)></table>"></p>', $bad],
+    'nor a note' => [$bad = '<img alt="<p><strong>Note:</strong> <img src=x onerror=alert(1)></p>">', $bad],
+    'nor a numbered heading' => [$bad = '<img alt="<h2>1. a</h2><h2>2. b</h2><h2>3. c</h2>">', $bad],
+    'nor questions' => [$bad = '<h2>F</h2><img alt=\'<h3>A?</h3>x<h3>B?</h3>y\'>', $bad],
+    'a script is never touched' => [$bad = '<script>var t = "<table><tr></tr></table>";</script>', $bad],
+    'nor what stands in noscript' => [$bad = '<noscript><table><tr><td>1</td></tr></table></noscript>', $bad],
+    'nor a comment' => [$bad = '<!-- <table></table> --><p>x</p>', $bad],
+    'nor a sample of code' => [$bad = '<pre><code>&lt;table&gt;</code></pre>', $bad],
+    'a tag left open changes nothing' => [$bad = '<p>x</p><img alt="<table></table>', $bad],
+    'a stray quote changes nothing' => [$bad = '<img x" alt="a><table><img src=x onerror=alert(1)></table>">', $bad],
+    'nor a comment closed the odd way' => [$bad = '<!-- a --!><img alt="--><table></table>">', $bad],
+    'nor a drawing that names its own end' => [$bad = '<svg><a title="</svg><table></table>"></a></svg>', $bad],
+    'what came before an odd tag is still read' => ['<p><strong>Note:</strong> Rest.</p><img x"y alt="<table>">', '<p class="note"><strong>Note<'],
+    'a real table beside a bad picture still gets its frame' => ['<img alt="<table>"><table><tr><td>1</td></tr></table>', '<img alt="<table>"><div class="scroll"><table><tr><td>1</td></tr></table></div>'],
     'the text itself is never changed' => ['<p>Plain, with a “quote” &amp; more.</p>', '<p>Plain, with a “quote” &amp; more.</p>'],
 ];
 $wrong = 0;

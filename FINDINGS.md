@@ -12,6 +12,7 @@ What Vervain needed from Teme and didn't find, and what it does until that chang
 
 - **`$alternates` is already the list the owner asked for:** only the languages a page can be read in, and nothing when there is only one.
 - **`$page->blocks` leaves out what plugins insert,** such as ads, so the text is read from `$page->bodyHtml`.
+- **Markup a plugin inserts may hold a bare `<` inside an attribute,** which is valid HTML. Whatever rewrites the text must not take it for a tag, or harmless words come alive as code. `views/partials/body.blade.php` rewrites only plainly written tags; `tests/body.php` holds the attacks it must survive. Run it after any change there.
 - **Blade pairs the first `@php` it meets with the next `@endphp`,** so an inline `@php(…)` can't stand above an `@php … @endphp` block in the same file.
 - **`teme:theme:check` gives two warnings.** One is about plugins placing content between a list's items, which stage 3 settles. The other takes the script's Escape key for a menu button of its own; the menu is a popover and works with no script.
 - **A region with `minWidth` is fetched by core's script,** so its space is held by the theme.
