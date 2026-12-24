@@ -8,6 +8,14 @@
     "author_url": "https://kraftysprouts.com",
     "homepage": "https://github.com/Krafty-Sprouts-Media-LLC/vervain",
     "license": "MIT",
+    "icon": "icon.svg",
+    "screenshot": "screenshots/front.jpg",
+    "screenshots": [
+        { "path": "screenshots/front.jpg", "caption": "The front page: the lead story, the newest beside it, then the sections" },
+        { "path": "screenshots/article.jpg", "caption": "An article, with a note set apart from the text" },
+        { "path": "screenshots/section.jpg", "caption": "A section: one large story, then the rest in a list" },
+        { "path": "screenshots/phone.jpg", "caption": "The front page on a phone" }
+    ],
     "requires": { "teme": ">=1.23.0 <2.0" },
     "title_separator": "|",
     "per_page": 12,
@@ -39,12 +47,25 @@
         "font-mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
     },
     "custom_tokens": {
+        "scheme": "light",
         "menu": "#17473f",
         "menu-lift": "#235c52",
         "menu-soft": "#c3dad3",
+        "menu-edge": "#7fa59b",
+        "on-menu": "#ffffff",
+        "button": "#17473f",
+        "button-over": "#14211e",
+        "on-button": "#ffffff",
         "tint": "#eef4f1",
         "tint-deep": "#dbe7e2",
-        "ring": "#b08a4a"
+        "ring": "#b08a4a",
+        "edge": "#7b8c86",
+        "faint": "#93a39e",
+        "leaf": "#8fb0a6",
+        "wrong": "#a3261f",
+        "veil": "#0c1a17a6",
+        "shade": "#14211e2e",
+        "shade-deep": "#00000066"
     },
     "navigations": {
         "primary": "Side menu: your sections",

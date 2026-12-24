@@ -12,8 +12,8 @@ What is done, what is next, and what the owner decided.
 | 1 | The frame of every page (side menu, phone bar, publisher's line, footer, top ad) and the article page | Done, 24/12/2026 |
 | 2 | The front page: lead, newest, a layout for each section, the ad places | Done, 24/12/2026 |
 | 3 | Section, all stories, writer, search, plain page and "page not found", with page numbers | Done, 24/12/2026 |
-| 4 | Comments, password pages, error pages and the theme's settings | Built 24/12/2026, waiting for the owner to see it |
-| 5 | Checks on real content in every language, screenshots and version 0.1.0 | Next, on the owner's yes |
+| 4 | Comments, password pages, error pages and the theme's settings | Done, 24/12/2026 |
+| 5 | Checks on real content in every language, screenshots and version 0.1.0 | Built 24/12/2026. The release itself waits for the owner's yes |
 
 ## Decided
 
@@ -74,5 +74,5 @@ The design in `design/` is the fourth, and the one the owner approved. These are
 
 ## Open
 
-- **Dark mode.** The first Salusian demo had one; this design has none. The owner has not said either way.
+- **Dark mode: later, and ready for it.** The owner asked on 24/12/2026 for it to be filed and for the theme to be able to take it at any time. So every colour is named by its job in `teme-theme.json` and nowhere else, which `tests/colours.mjs` holds to. To add it: put `tokens_dark` and `custom_tokens_dark` there (`tests/dark.json` is a trial set, checked on every page by the sweep), a `color_scheme` setting, and `<x-teme::scheme-switch>` in the menu. Until then, never add a dark set without the setting, because Teme would follow each reader's device at once.
 - **From the owner, for salusian.com:** its social addresses, the text of its About, Contact and policy pages, and its writers' names.

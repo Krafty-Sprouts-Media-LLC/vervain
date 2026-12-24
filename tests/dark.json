@@ -1,0 +1,31 @@
+{
+    "tokens_dark": {
+        "base": "#101a18",
+        "contrast": "#e6eeeb",
+        "muted": "#a3b4ae",
+        "rule": "#2a3a36",
+        "accent": "#8fcdbd",
+        "on-accent": "#101a18"
+    },
+    "custom_tokens_dark": {
+        "scheme": "dark",
+        "menu": "#12352f",
+        "menu-lift": "#1d4a42",
+        "menu-soft": "#c3dad3",
+        "menu-edge": "#7fa59b",
+        "on-menu": "#ffffff",
+        "button": "#27695e",
+        "button-over": "#1c5249",
+        "on-button": "#ffffff",
+        "tint": "#182623",
+        "tint-deep": "#213430",
+        "ring": "#c9a463",
+        "edge": "#7d918b",
+        "faint": "#6f827c",
+        "leaf": "#5c7d73",
+        "wrong": "#ff9a8f",
+        "veil": "#000000a6",
+        "shade": "#00000080",
+        "shade-deep": "#00000099"
+    }
+}

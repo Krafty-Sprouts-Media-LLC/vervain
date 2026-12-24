@@ -4,7 +4,7 @@ Written for the people who run a site. The newest version comes first.
 
 ## 0.1.0 - not released
 
-Being built in stages. So far:
+The first version, made for salusian.com.
 
 - The frame of every page: a deep green side menu with the name or logo, search, sections, languages and follow icons; a bar that opens the same menu on phones; the publisher's list of sister sites at the top; a footer.
 - The article page: one wide column for the picture and the text, share icons, and more stories at the end.

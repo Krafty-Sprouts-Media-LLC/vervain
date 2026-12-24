@@ -48,21 +48,44 @@ $app->booted(function ($app): void {
         'footer' => ['label' => 'f', 'tree' => [$link('About', '/about/'), $link('Editorial policy', '/editorial/'), $link('Contact', '/contact/'), $link('Privacy policy', '/privacy/')]],
         'social' => ['label' => 's', 'tree' => [$link('Facebook', 'https://facebook.com/example', 'facebook'), $link('X', 'https://x.com/example', 'x'), $link('Pinterest', 'https://www.pinterest.com/example/', 'none')]],
     ];
+    Illuminate\Support\Facades\View::composer('theme::templates.single', fn ($view) => $GLOBALS['own'] = $view->getData()['page']->title);
+    // Dates and Teme's own words are worded before a page is drawn, so the language is held from the start.
+    if (isset($_GET['lang'])) {
+        $app->setLocale($_GET['lang']);
+        $app->make('events')->listen(Illuminate\Foundation\Events\LocaleUpdated::class, function ($event) use ($app): void {
+            if ($event->locale !== $_GET['lang']) {
+                $app->setLocale($_GET['lang']);
+            }
+        });
+    }
     Illuminate\Support\Facades\View::creator('theme::*', function ($view) use ($app, $slots): void {
-        if (isset($_GET['lang'])) {
-            $app->setLocale($_GET['lang']);
-        }
         (fn () => $this->slots ??= $slots)->call($app->make(App\Domain\Menus\SlotMenus::class));
         if (isset($_GET['bare'])) {
             return;
         }
+        // Real articles in every language, from the private design folder: ?lang=de gives every story a German title, and
+        // ?text=its-slug an article that story's own title and text.
+        static $texts = null, $named = [];
+        $texts ??= json_decode((string) @file_get_contents(dirname(__DIR__, 2).'/design/texts.json'), true) ?: [];
+        $told = array_values(array_filter($texts, fn (array $text): bool => $text['lang'] === ($_GET['lang'] ?? null)));
+        $chosen = array_column($texts, null, 'slug')[$_GET['text'] ?? ''] ?? null;
+        if (isset($_GET['lang'])) {
+            (fn () => $this->tag = str_replace('_', '-', $_GET['lang']))->call($app->make(App\Domain\Languages\PageLanguage::class));
+        }
+        if ($view->name() === 'theme::partials.name' && $told !== []) {
+            $title = $view->getData()['title'];
+            $named[$title] ??= $title === ($GLOBALS['own'] ?? null) && $chosen !== null ? $chosen['title'] : $told[count($named) % count($told)]['title'];
+            $view->with('title', $named[$title]);
+        }
+        if ($view->name() === 'theme::partials.body' && $chosen !== null) {
+            $view->with('html', $chosen['html']);
+        }
         // Teme keeps a page's language versions once it has found them, so they are found first and these take their place.
-        static $told = false;
-        if (! $told) {
-            $told = true;
+        static $found = null;
+        if ($found === null) {
             $found = $app->make(App\Domain\Site\Alternates::class);
             $found->current();
-            $versions = array_map(fn (array $l): App\Domain\Site\ViewModels\Alternate => new App\Domain\Site\ViewModels\Alternate($l[0], $l[1], url('/?lang='.$l[0]), $l[0] === 'en', $l[0] === 'en'), [['en', 'English'], ['es', 'Español'], ['de', 'Deutsch']]);
+            $versions = array_map(fn (array $l): App\Domain\Site\ViewModels\Alternate => new App\Domain\Site\ViewModels\Alternate($l[0], $l[1], url('/?lang='.$l[0]), $l[0] === str_replace('_', '-', $_GET['lang'] ?? 'en'), $l[0] === 'en'), [['en', 'English'], ['es', 'Español'], ['de', 'Deutsch'], ['pt-BR', 'Português'], ['fr', 'Français']]);
             (fn () => $this->alternates = $versions)->call($found);
         }
         $region = fn (string $html, ?int $min = null): array => ['html' => $html, 'before' => '', 'after' => '', 'start' => '', 'end' => '', 'undeclared' => false, 'minWidth' => $min];

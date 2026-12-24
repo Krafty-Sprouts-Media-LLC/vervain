@@ -8,3 +8,5 @@ vendor/
 public/hot
 # The approved design. It holds a site's own articles and pictures, so it stays out of this public repository.
 /design/
+# Pages of a real site, saved by tests/browser/sweep.mjs.
+/tests/browser/.saved/

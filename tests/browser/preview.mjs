@@ -23,5 +23,7 @@ const preview = spawn(
 );
 process.on('exit', () => preview.kill());
 process.on('SIGINT', () => process.exit(0));
+// sweep.mjs holds this end of a pipe, so its previews stop when it does, however it ends.
+if (process.env.VERVAIN_SWEEP) process.stdin.on('end', () => process.exit(0)).resume();
 preview.on('exit', (code) => process.exit(code ?? 0));
 console.log(`http://127.0.0.1:${port}/`);

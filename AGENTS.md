@@ -21,7 +21,8 @@ A magazine theme for Teme (`krafty-sprouts/vervain`, code `vervain`), designed f
 | `lang/` | The theme's words in Spanish, German, Portuguese and French. A new word goes in all four |
 | `assets/` | The sources of the stylesheet and the script |
 | `public/build/` | What `node build.mjs` writes. Committed, never edited by hand |
-| `tests/` | The checks, below |
+| `tests/` | The checks, below. `dark.json` is a trial dark set, not part of the theme |
+| `screenshots/`, `icon.svg` | What Teme's directory and Settings › Design show |
 | `FINDINGS.md` | Teme's gaps, and things worth knowing |
 | `design/` | The approved design as working pages. Open `design/index.html` in a browser. **Not in the repository:** it holds a site's own articles, so git ignores it |
 
@@ -40,9 +41,10 @@ In `design/`, `css/salusian.css` is the whole look, `js/site.js` draws the pages
 9. **Invent no words for the site:** no slogans, no made-up counts or claims, no "medically reviewed" unless the site says who did it.
 10. **Never show a headline in a language other than the page's.**
 11. **Every printed word goes through `__()`,** in plain English.
-12. **Never commit a site's articles, people or pictures.** This repository is meant to be public.
+12. **Never commit a site's articles, people or pictures.** This repository is public. The screenshots use made-up stories and drawn pictures.
 13. **Never run Teme's tests on balafama.** They empty its database.
-14. **A release waits for the owner's yes, every time.**
+14. **A release waits for the owner's yes, every time.** Pushing a version tag is the release: GitHub then publishes it, and sites can install it.
+15. **Every colour is named by its job in `teme-theme.json`,** never written in a stylesheet or a view. That keeps dark mode possible at any time (`PLAN.md`).
 
 A gap in Teme goes on temecms/teme's issues and into a `FINDINGS.md` here, never worked around in silence.
 
@@ -51,6 +53,7 @@ A gap in Teme goes on temecms/teme's issues and into a `FINDINGS.md` here, never
 ```bash
 ../../../node_modules/.bin/oxfmt -c .oxfmtrc.json assets/css/theme.css assets/js/theme.js tests/browser/*.mjs
 node build.mjs                      # after any change to assets/
+node tests/colours.mjs              # every colour has one home, and words can be read on what is behind them
 node tests/version.mjs              # one version, within Teme's size limits
 php tests/body.php                  # what is read from an article's text
 php tests/body-random.php           # and that hostile text can't use it to bring code to life
@@ -58,6 +61,17 @@ node tests/browser/preview.mjs      # balafama wearing Vervain, read-only, at 12
 ```
 
 And from `balafama/`: `TEME_THEME_PATHS=workshop/themes/vervain php artisan teme:theme:check vervain`.
+
+Then every kind of page, in five languages, at nine widths, light and in the trial dark set:
+
+```bash
+node tests/browser/sweep.mjs --draw   # draws 39 pages into tests/browser/.saved; slow on a busy PC, so run it in the background
+node tests/browser/sweep.mjs --kept   # looks at them, in under a minute; enough after a change to the styles
+```
+
+Balafama's articles are all English. With `design/texts.json` there (a list of `lang`, `slug`, `title` and `html`, never committed), the preview gives them real articles: `?lang=de` for the page and its titles, `?text=the-slug` for one article.
+
+When a preview should have stopped, look for its port. A page can take longer than a quick request waits, so a request that fails proves nothing.
 
 Look at the changed pages yourself too, on a phone and a computer.
 
