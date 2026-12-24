@@ -53,6 +53,7 @@ A gap in Teme goes on temecms/teme's issues and into a `FINDINGS.md` here, never
 node build.mjs                      # after any change to assets/
 node tests/version.mjs              # one version, within Teme's size limits
 php tests/body.php                  # what is read from an article's text
+php tests/body-random.php           # and that hostile text can't use it to bring code to life
 node tests/browser/preview.mjs      # balafama wearing Vervain, read-only, at 127.0.0.1:8197. Stop it when done
 ```
 

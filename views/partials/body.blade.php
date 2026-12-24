@@ -5,18 +5,24 @@
     It works on the finished HTML, because what a plugin adds, such as an ad, is only there.
 --}}
 @php
-    // Only tags written the plain, normal way may be rewritten. A comment, a script and the like, and a tag with a < or >
-    // inside an attribute are set aside and put back as they were; at the first tag that isn't well formed, so is all
-    // the rest. Words in an attribute, such as a picture's, can then never be taken for a tag and come alive.
-    $attributes = '(?:\s++[^\s"\'<>=/]++(?:\s*+=\s*+(?:"[^"]*+"|\'[^\']*+\'|[^\s"\'<>=`]++))?+)*+\s*+/?+>';
-    $raw = 'script|style|textarea|title|noscript|iframe|xmp|noembed|noframes|plaintext';
-    $aside = [];
-    $sealed = preg_replace_callback(
+    // Only tags written the plain, normal way may be rewritten. Comments, scripts, drawings and the like, and a tag with a
+    // < or > inside an attribute, are set aside and put back as they were. Text with anything written oddly, or holding a
+    // control character, is shown exactly as it came. Words in an attribute, such as a picture's, can then never be taken
+    // for a tag and come alive. After any change here run tests/body.php and tests/body-random.php.
+    $s = '[\t\n\f\r ]';
+    $attribute = '(?:'.$s.'++[^\t\n\f\r "\'<>=/]++(?:'.$s.'*+='.$s.'*+(?:"[^"%1$s]*+"|\'[^\'%1$s]*+\'|[^\t\n\f\r "\'<>=`]++))?+)*+'.$s.'*+/?+>';
+    [$attributes, $simple] = [sprintf($attribute, ''), sprintf($attribute, '<>')];
+    $raw = 'script|style|textarea|title|iframe|xmp|noembed|noframes|plaintext';
+    $own = 'svg|math|noscript';
+    [$aside, $odd] = [[], false];
+    $sealed = preg_match('/[\x00-\x08\x0B\x0E-\x1F]/', $html) !== 0 ? null : preg_replace_callback(
         '~<!--(?!-?>)(?:(?!--!?>).)*+-->'
-        .'|<('.$raw.')\b'.$attributes.'(?:(?!</\1|<!--).)*+</\1\s*+>'
-        .'|(?<tag></?(?!(?:'.$raw.')\b)[a-z][a-z0-9:-]*+'.$attributes.')'
-        .'|<[a-z/!?].*+~is',
-        function (array $m) use (&$aside): string {
+        .'|<('.$raw.')\b'.$attributes.'(?:(?!</\1|<!--).)*+</\1'.$s.'*+>'
+        .'|<('.$own.')\b'.$simple.'(?:[^<]++|</?(?!(?:'.$raw.'|'.$own.')\b)[a-z][a-z0-9:-]*+'.$simple.')*+</\2'.$s.'*+>'
+        .'|(?<tag></?(?!(?:'.$raw.'|'.$own.')\b)[a-z][a-z0-9:-]*+'.$attributes.')'
+        .'|(?<odd><[a-z/!?])~is',
+        function (array $m) use (&$aside, &$odd): string {
+            $odd = $odd || ($m['odd'] ?? '') !== '';
             if (($m['tag'] ?? '') !== '' && strpbrk(substr($m[0], 1, -1), '<>') === false) {
                 return $m[0];
             }
@@ -24,10 +30,10 @@
 
             return "\x02".(count($aside) - 1)."\x03";
         },
-        str_replace(["\x02", "\x03"], '', $html),
+        $html,
     );
     $plain = $html;
-    $html = $sealed ?? '';
+    $html = $odd ? '' : $sealed ?? '';
 
     $labels = 'Key (?:Insight|Point|Takeaway|Fact)s?|(?:Pro|Quick) Tip|Important Note|Common Mistake|Note|Warning|TL;DR'
         .'|Nota(?: importante)?|Dato (?:clave|curioso)|Punto clave|Consejo(?: práctico| importante| pro)?|Error común'
@@ -63,6 +69,6 @@
         }
     }
     // Text too odd to be read is shown as it came.
-    $text = $sealed === null ? $plain : preg_replace_callback('~\x02(\d+)\x03~', fn (array $m): string => $aside[(int) $m[1]] ?? '', implode('', $parts));
+    $text = $odd || $sealed === null ? $plain : preg_replace_callback('~\x02(\d+)\x03~', fn (array $m): string => $aside[(int) $m[1]] ?? '', implode('', $parts));
 @endphp
 <div class="prose">{!! $text ?? $plain !!}</div>
