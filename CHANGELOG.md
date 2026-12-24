@@ -2,7 +2,7 @@
 
 Written for the people who run a site. The newest version comes first.
 
-## 0.1.1 - not released
+## 0.1.1 - 24/12/2026
 
 - On a writer's page, the picture stays beside the name when the writer has said a lot about themselves. It used to drift down to the middle of the text.
 
