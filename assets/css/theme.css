@@ -828,10 +828,10 @@
     .prose img {
         border-radius: var(--round);
     }
-    .prose .scroll {
+    /* Core frames its own tables; one from elsewhere scrolls by itself. */
+    .table-scroll {
         overflow-x: auto;
     }
-    /* A table with no frame, in text left exactly as it came, scrolls by itself. */
     .prose > table {
         display: block;
         overflow-x: auto;

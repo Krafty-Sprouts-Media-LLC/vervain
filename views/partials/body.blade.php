@@ -47,9 +47,6 @@
         $html = preg_replace($number, '$1 class="numbered"$2<b aria-hidden="true">$4</b><span class="sr-only">$4. </span>$3', $html) ?? $html;
     }
 
-    // A table wider than the column scrolls by itself, not the page.
-    $html = preg_replace('~<table\b.*?</table>~s', '<div class="scroll">$0</div>', $html) ?? $html;
-
     $whole = function (string $part): bool {
         foreach (['div', 'section', 'details', 'blockquote', 'aside', 'figure', 'ul', 'ol'] as $tag) {
             if (preg_match_all("~<$tag\b~", $part) !== substr_count($part, "</$tag>")) {
