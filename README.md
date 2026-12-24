@@ -4,7 +4,7 @@ A clear magazine theme for [Teme](https://github.com/temecms/teme), for sites ab
 
 It was designed for [Salusian](https://salusian.com/), by [Krafty Sprouts Media](https://kraftysprouts.com). Any Teme site will be able to use it.
 
-> **Not ready to install.** The design is approved and the theme will be built in stages. [PLAN.md](PLAN.md) says what is done and what is next.
+> **Not ready to install.** The design is approved and the theme is being built in stages. [PLAN.md](PLAN.md) says what is done and what is next.
 
 ## What it will look like
 
@@ -20,4 +20,4 @@ White pages, near-black text and one deep green. Titles are set in Marcellus, ev
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE). The fonts are under the SIL Open Font License; their licences are in `public/fonts`. The icons of social networks are from Phosphor Icons (MIT).

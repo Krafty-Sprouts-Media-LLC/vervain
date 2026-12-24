@@ -14,6 +14,15 @@ A magazine theme for Teme (`krafty-sprouts/vervain`, code `vervain`), designed f
 |---|---|
 | `PLAN.md` | The stages, the owner's decisions and the open questions |
 | `CHANGELOG.md` | What changed, for the people who run a site |
+| `teme-theme.json` | The manifest: menus, regions, settings, colours, version |
+| `views/layouts/base.blade.php` | Every page's frame |
+| `views/templates/` | One file for each kind of page |
+| `views/partials/` | The pieces. Each opens with a comment saying what it is given |
+| `lang/` | The theme's words in Spanish, German, Portuguese and French. A new word goes in all four |
+| `assets/` | The sources of the stylesheet and the script |
+| `public/build/` | What `node build.mjs` writes. Committed, never edited by hand |
+| `tests/` | The checks, below |
+| `FINDINGS.md` | Teme's gaps, and things worth knowing |
 | `design/` | The approved design as working pages. Open `design/index.html` in a browser. **Not in the repository:** it holds a site's own articles, so git ignores it |
 
 In `design/`, `css/salusian.css` is the whole look, `js/site.js` draws the pages, `js/words.js` holds the words in five languages, and `js/stories.js` and `articles/` hold the sample content. Add `?noads` to a page to see it with its ad places empty, and `?pages=24&page=12` to `section.html` to see a long archive.
@@ -36,6 +45,20 @@ In `design/`, `css/salusian.css` is the whole look, `js/site.js` draws the pages
 14. **A release waits for the owner's yes, every time.**
 
 A gap in Teme goes on temecms/teme's issues and into a `FINDINGS.md` here, never worked around in silence.
+
+## Change and check
+
+```bash
+../../../node_modules/.bin/oxfmt -c .oxfmtrc.json assets/css/theme.css assets/js/theme.js tests/browser/*.mjs
+node build.mjs                      # after any change to assets/
+node tests/version.mjs              # one version, within Teme's size limits
+php tests/body.php                  # what is read from an article's text
+node tests/browser/preview.mjs      # balafama wearing Vervain, read-only, at 127.0.0.1:8197. Stop it when done
+```
+
+And from `balafama/`: `TEME_THEME_PATHS=workshop/themes/vervain php artisan teme:theme:check vervain`.
+
+Look at the changed pages yourself too, on a phone and a computer.
 
 ## Talking to the owner
 

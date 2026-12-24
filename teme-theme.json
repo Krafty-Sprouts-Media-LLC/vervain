@@ -1,0 +1,71 @@
+{
+    "manifest": 1,
+    "code": "vervain",
+    "name": "Vervain",
+    "version": "0.1.0",
+    "description": "A clear magazine theme for health sites, with a deep green side menu and room for more than one language.",
+    "author": "Krafty Sprouts Media, LLC",
+    "author_url": "https://kraftysprouts.com",
+    "homepage": "https://github.com/Krafty-Sprouts-Media-LLC/vervain",
+    "license": "MIT",
+    "requires": { "teme": ">=1.23.0 <2.0" },
+    "title_separator": "|",
+    "per_page": 12,
+    "breadcrumbs": true,
+    "layout": { "content": 780, "wide": 780, "full": null },
+    "images": {
+        "content": "(min-width: 52rem) 780px, 100vw",
+        "wide": "(min-width: 52rem) 780px, 100vw",
+        "feature": "(min-width: 52rem) 780px, 100vw",
+        "card": "(min-width: 43rem) 30vw, 112px",
+        "thumb": "76px",
+        "avatar": "64px",
+        "logo": "200px"
+    },
+    "fonts": [
+        { "family": "Marcellus", "file": "fonts/marcellus-latin.woff2", "weight": "400", "style": "normal", "preload": true, "face": false }
+    ],
+    "tokens": {
+        "base": "#ffffff",
+        "contrast": "#14211e",
+        "muted": "#55645f",
+        "rule": "#d9e2de",
+        "accent": "#1e5a50",
+        "on-accent": "#ffffff",
+        "font-heading": "Marcellus, Palatino, Georgia, serif",
+        "font-body": "Commissioner, Segoe UI, system-ui, sans-serif",
+        "font-mono": "ui-monospace, SFMono-Regular, Menlo, monospace"
+    },
+    "custom_tokens": {
+        "menu": "#17473f",
+        "menu-lift": "#235c52",
+        "menu-soft": "#c3dad3",
+        "tint": "#eef4f1",
+        "tint-deep": "#dbe7e2",
+        "ring": "#b08a4a"
+    },
+    "navigations": {
+        "primary": "Side menu: your sections",
+        "network": "Publisher line: your sister sites",
+        "footer": "Footer: pages such as About and Contact",
+        "social": "Follow icons"
+    },
+    "regions": {
+        "beside": { "label": "Beside the article, such as most read", "max": 3 },
+        "after-content": { "label": "After the article", "max": 5 },
+        "ad-top": { "label": "Top of every page", "group": "Ad placements", "size": "970x90", "max": 3 },
+        "ad-beside": { "label": "Beside the article, computers only", "group": "Ad placements", "size": "300x600", "minWidth": 1181, "max": 3 }
+    },
+    "settings": [
+        { "key": "publisher", "type": "text", "label": "Publisher", "description": "Shown at the top as “A … publication”. The sites it opens are the menu in the Publisher line place. Leave it empty to show no publisher.", "fieldset": "site", "default": "Krafty Sprouts Media" },
+        { "key": "show_name_with_logo", "type": "boolean", "label": "Show the site's name beside the logo", "description": "For a logo that is only a mark. The logo sits on the deep green menu, so choose a light one.", "fieldset": "site", "default": false },
+        { "key": "foot_note", "type": "text", "label": "Line at the foot of every page", "description": "Such as a note that the site gives no medical advice. Leave it empty to show none.", "fieldset": "site", "default": "" }
+    ],
+    "assets": {
+        "manifest": "public/build/manifest.json",
+        "entries": ["assets/css/theme.css", "assets/js/theme.js"]
+    },
+    "composers": [],
+    "cards": { "replaces": [] },
+    "speculation": true
+}

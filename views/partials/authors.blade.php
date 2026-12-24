@@ -1,0 +1,2 @@
+{{-- "By" and the people an item credits, given $authors, each linked to their page. Nothing when it credits no one. --}}
+@if ($authors !== [])<span>{{ __('By') }} @foreach ($authors as $author){{ $loop->first ? '' : ($loop->last ? ' '.__('and').' ' : ', ') }}@if ($author->url !== '')<a href="{{ $author->url }}" rel="author">{{ $author->name }}</a>@else<b>{{ $author->name }}</b>@endif @endforeach</span>@endif

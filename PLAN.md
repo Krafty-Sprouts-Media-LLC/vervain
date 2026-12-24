@@ -9,8 +9,8 @@ What is done, what is next, and what the owner decided.
 | Stage | What | State |
 |---|---|---|
 | 0 | The design, the name, the folder and these documents | Done, 24/12/2026 |
-| 1 | The frame of every page (side menu, phone bar, publisher's line, footer, top ad) and the article page | Next |
-| 2 | The front page: lead, newest, a layout for each section, the ad places | |
+| 1 | The frame of every page (side menu, phone bar, publisher's line, footer, top ad) and the article page | Built 24/12/2026, waiting for the owner to see it |
+| 2 | The front page: lead, newest, a layout for each section, the ad places | Next, on the owner's yes |
 | 3 | Section, all stories, writer, search, plain page and "page not found", with page numbers | |
 | 4 | Comments, password pages, error pages and the theme's settings | |
 | 5 | Checks on real content in every language, screenshots and version 0.1.0 | |
@@ -38,6 +38,7 @@ The design in `design/` is the fourth, and the one the owner approved. These are
 - No contents list.
 - The picture is as wide as the text, and the side column starts beside it.
 - Sharing is Facebook, X and Pinterest icons, and Copy link.
+- Notes, numbered headings and questions are found in the writing itself, in English, Spanish, German, Portuguese and French. `tests/body.php` holds the rules.
 
 **Lists**
 
@@ -55,9 +56,16 @@ The design in `design/` is the fourth, and the one the owner approved. These are
 | Beside the article, staying in view | 300 × 600 | not shown |
 | Inside the article | Ad Placr's work, not the theme's | the same |
 
+## Deliberate differences from the design
+
+- **The phone menu is the browser's own popover,** so it opens with no script. It looks and behaves the same.
+- **A story with no picture shows the first letter of its title,** or its number. The design shows Salusian's own S, which other sites don't have.
+- **A tall or small picture is shown whole.** The design only had wide ones.
+- **The word "Advertisement" stands above each ad,** because a real ad covers the grey box the design wrote it in.
+- **The line about medical advice is a setting,** empty until the site writes one.
+
 ## Open
 
-- **The fonts.** Marcellus and Commissioner come from Google in the design. The theme must carry its own copies, and the owner has to agree to the download.
 - **Which sections the front page shows, and in what order.** Teme's way of choosing them has to be settled in stage 2.
 - **Dark mode.** The first Salusian demo had one; this design has none. The owner has not said either way.
 - **From the owner, for salusian.com:** its social addresses, the text of its About, Contact and policy pages, and its writers' names.
