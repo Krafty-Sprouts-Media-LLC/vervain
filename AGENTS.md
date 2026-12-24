@@ -57,7 +57,7 @@ node tests/colours.mjs              # every colour has one home, and words can b
 node tests/version.mjs              # one version, within Teme's size limits
 php tests/body.php                  # what is read from an article's text
 php tests/body-random.php           # and that hostile text can't use it to bring code to life
-node tests/browser/preview.mjs      # balafama wearing Vervain, read-only, at 127.0.0.1:8197. Stop it when done. /?sections=health,news tries chosen sections; ?topics and ?one on a section try its subsections and a single story; ?off=show_share switches a setting off; /_try/ holds the rare pages (see preview.php)
+node tests/browser/preview.mjs      # balafama wearing Vervain, read-only, at 127.0.0.1:8197. Stop it when done. /?sections=health,news tries chosen sections; ?topics and ?one on a section try its subsections and a single story; ?off=show_share switches a setting off; ?bio gives writers a bio; /_try/ holds the rare pages (see preview.php)
 ```
 
 And from `balafama/`: `TEME_THEME_PATHS=workshop/themes/vervain php artisan teme:theme:check vervain`.
@@ -65,7 +65,7 @@ And from `balafama/`: `TEME_THEME_PATHS=workshop/themes/vervain php artisan teme
 Then every kind of page, in five languages, at nine widths, light and in the trial dark set:
 
 ```bash
-node tests/browser/sweep.mjs --draw   # draws 39 pages into tests/browser/.saved; slow on a busy PC, so run it in the background
+node tests/browser/sweep.mjs --draw   # draws 40 pages into tests/browser/.saved; slow on a busy PC, so run it in the background
 node tests/browser/sweep.mjs --kept   # looks at them, in under a minute; enough after a change to the styles
 ```
 

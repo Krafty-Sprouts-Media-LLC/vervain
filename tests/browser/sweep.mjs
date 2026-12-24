@@ -26,6 +26,7 @@ const pages = {
     section: '/category/news/?topics',
     story: '/?one',
     article: boots,
+    writers: `${boots}?bio`,
     talk,
     search: '/?s=fear',
     nothing: '/?s=zzqqx',
@@ -87,7 +88,7 @@ if (!process.argv.includes('--kept')) {
                         (await (await get(talk)).text()).match(/href="[^"]*(\/author\/[^"/]+\/)"/)?.[1];
                     const asked =
                         next[1] === 'writer'
-                            ? `${await writer()}${next[0] === 'writer' ? '' : '?lang=de'}`
+                            ? `${await writer()}${next[0] === 'writer' ? '?bio' : '?lang=de'}`
                             : next[1];
                     const answer = await get(asked);
                     const html = await answer.text();

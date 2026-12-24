@@ -1801,8 +1801,12 @@
     }
     .writer {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         gap: 24px;
+    }
+    /* With nothing but a name beside it, the picture is level with the name. */
+    .writer:not(:has(p, ul)) {
+        align-items: center;
     }
     .writer img {
         flex: none;

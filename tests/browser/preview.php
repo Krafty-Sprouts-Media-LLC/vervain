@@ -48,6 +48,16 @@ $app->booted(function ($app): void {
         'footer' => ['label' => 'f', 'tree' => [$link('About', '/about/'), $link('Editorial policy', '/editorial/'), $link('Contact', '/contact/'), $link('Privacy policy', '/privacy/')]],
         'social' => ['label' => 's', 'tree' => [$link('Facebook', 'https://facebook.com/example', 'facebook'), $link('X', 'https://x.com/example', 'x'), $link('Pinterest', 'https://www.pinterest.com/example/', 'none')]],
     ];
+    Illuminate\Support\Facades\View::composer('theme::templates.author', function ($view): void {
+        if (isset($_GET['bio'])) {
+            $page = $view->getData()['page'];
+            $picture = Illuminate\Support\Facades\DB::table('media')->where('mime_type', 'image/jpeg')->orderBy('id')->value('id');
+            $image = $picture === null ? null : new App\Domain\Site\ViewModels\ImageRef(id: $picture, alt: '', decorative: true);
+            $links = array_map(fn (string $name) => new App\Domain\Site\ViewModels\ProfileLink($name, 'https://example.com/'), ['Website', 'LinkedIn']);
+            $subject = new App\Domain\Site\ViewModels\Subject('author', 'Mara Linden', 'Mara writes about sleep, food and everyday movement, and turns long studies into short, plain advice.', $image, role: 'Health editor', coverage: 'Covers sleep and nutrition', links: $links);
+            $view->with('page', new ($page::class)(...[...get_object_vars($page), 'subject' => $subject]));
+        }
+    });
     Illuminate\Support\Facades\View::composer('theme::templates.single', fn ($view) => $GLOBALS['own'] = $view->getData()['page']->title);
     // Dates and Teme's own words are worded before a page is drawn, so the language is held from the start.
     if (isset($_GET['lang'])) {
@@ -79,6 +89,15 @@ $app->booted(function ($app): void {
         }
         if ($view->name() === 'theme::partials.body' && $chosen !== null) {
             $view->with('html', $chosen['html']);
+        }
+        // Writers who have said something of themselves, which balafama has none of: ?bio on an article and on a writer's page.
+        if (isset($_GET['bio']) && $view->name() === 'theme::partials.author-box') {
+            $face = 'data:image/svg+xml,'.rawurlencode('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 8 8"><path fill="#8fb0a6" d="M0 0h8v8H0z"/><circle cx="4" cy="3" r="1.5" fill="#17473f"/><path fill="#17473f" d="M1 8a3 3 0 0 1 6 0z"/></svg>');
+            $view->with('authors', [
+                new App\Domain\Site\ViewModels\Person('Mara Linden', '/author/mara/', 'Mara writes about sleep, food and everyday movement. She trained as a nurse, worked on a busy ward for nine years, and now spends her time turning long studies into short, plain advice.', ['url' => $face, 'alt' => '']),
+                new App\Domain\Site\ViewModels\Person('Wilhelmina Featherstonehaugh-Abernathy', '', 'Checks the facts.'),
+                new App\Domain\Site\ViewModels\Person('Nobody Shown', '', null),
+            ]);
         }
         // Teme keeps a page's language versions once it has found them, so they are found first and these take their place.
         static $found = null;
