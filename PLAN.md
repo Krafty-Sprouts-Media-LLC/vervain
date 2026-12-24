@@ -11,9 +11,9 @@ What is done, what is next, and what the owner decided.
 | 0 | The design, the name, the folder and these documents | Done, 24/12/2026 |
 | 1 | The frame of every page (side menu, phone bar, publisher's line, footer, top ad) and the article page | Done, 24/12/2026 |
 | 2 | The front page: lead, newest, a layout for each section, the ad places | Done, 24/12/2026 |
-| 3 | Section, all stories, writer, search, plain page and "page not found", with page numbers | Built 24/12/2026, waiting for the owner to see it |
-| 4 | Comments, password pages, error pages and the theme's settings | Next, on the owner's yes |
-| 5 | Checks on real content in every language, screenshots and version 0.1.0 | |
+| 3 | Section, all stories, writer, search, plain page and "page not found", with page numbers | Done, 24/12/2026 |
+| 4 | Comments, password pages, error pages and the theme's settings | Built 24/12/2026, waiting for the owner to see it |
+| 5 | Checks on real content in every language, screenshots and version 0.1.0 | Next, on the owner's yes |
 
 ## Decided
 
@@ -69,6 +69,7 @@ The design in `design/` is the fourth, and the one the owner approved. These are
 - **Topics are subsections.** The design took them from tags, but Teme tells a theme only a section's subsections.
 - **There is no page of its own for all stories** on a site whose front page is its latest stories: the button there leads to the older ones, listed the same way. A site with a separate posts page gets the design's page.
 - **"Page not found" has a search field,** and its way home is a quiet button beside it.
+- **The comment form is Teme's own, styled:** its fields, order, help and privacy words are core's, so they stay right when Teme changes. The design's was a sketch.
 - **The line about medical advice is a setting,** empty until the site writes one.
 
 ## Open

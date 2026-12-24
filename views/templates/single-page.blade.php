@@ -21,6 +21,7 @@
                 @include('theme::partials.fields', ['fields' => $page->shownFields('before')])
                 @include('theme::partials.body', ['html' => $page->bodyHtml])
                 @include('theme::partials.fields', ['fields' => $page->shownFields('after')])
+                @include('theme::partials.comments', ['comments' => $page->comments])
             </div>
         </article>
     </div>

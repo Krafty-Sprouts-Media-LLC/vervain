@@ -1,11 +1,12 @@
-{{-- The numbered pages of a list, given $pagination: Previous, 1 … 11 12 13 … 24, Next. Small screens leave out the numbers two away. Nothing when there is one page. --}}
+{{-- The numbered pages of a list, given $pagination: Previous, 1 … 11 12 13 … 24, Next. Small screens leave out the numbers two away. Nothing when there is one page.
+    $label names them, and $back and $on word Previous and Next, for a list such as comments that runs oldest first. --}}
 @php
     $numbers = $pagination->pages();
 @endphp
 @if ($pagination->previous !== null || $pagination->next !== null)
-    <nav class="pages" aria-label="{{ __('Pages') }}">
+    <nav class="pages" aria-label="{{ $label ?? __('Pages') }}">
         @if ($pagination->previous !== null)
-            <a class="pick step" rel="prev" href="{{ $pagination->previous }}">{{ __('Previous') }}</a>
+            <a class="pick step" rel="prev" href="{{ $pagination->previous }}">{{ $back ?? __('Previous') }}</a>
         @endif
         @if ($numbers !== [])
             <ol>
@@ -15,7 +16,7 @@
             </ol>
         @endif
         @if ($pagination->next !== null)
-            <a class="pick step" rel="next" href="{{ $pagination->next }}">{{ __('Next') }}</a>
+            <a class="pick step" rel="next" href="{{ $pagination->next }}">{{ $on ?? __('Next') }}</a>
         @endif
     </nav>
 @endif

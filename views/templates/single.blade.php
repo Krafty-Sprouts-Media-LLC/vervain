@@ -41,7 +41,7 @@
                 @endif
                 <div class="signed">
                     <p>@include('theme::partials.authors', ['authors' => $page->authors]) <span><time datetime="{{ $page->published->format(DATE_ATOM) }}">{{ $page->publishedText }}</time>@if ($page->updatedText !== null && $page->updated !== null), {{ __('updated') }} <time datetime="{{ $page->updated->format(DATE_ATOM) }}">{{ $page->updatedText }}</time>@endif</span></p>
-                    @include('theme::partials.share', ['title' => $page->title, 'url' => $page->url])
+                    @includeWhen(($themeSettings['show_share'] ?? true), 'theme::partials.share', ['title' => $page->title, 'url' => $page->url])
                 </div>
             </header>
             <div class="story-main">
@@ -54,8 +54,9 @@
                 @if ($page->tags !== [])
                     <ul class="tags" aria-label="{{ __('Tags') }}">@foreach ($page->tags as $tag)<li><a class="pick" href="{{ $tag->url }}" rel="tag">{{ $tag->name }}</a></li>@endforeach</ul>
                 @endif
-                @include('theme::partials.author-box', ['authors' => $page->authors])
+                @includeWhen(($themeSettings['show_author_box'] ?? true), 'theme::partials.author-box', ['authors' => $page->authors])
                 <x-teme::region name="after-content" />
+                @include('theme::partials.comments', ['comments' => $page->comments])
             </div>
             @if ($beside)
                 <aside class="story-side" aria-label="{{ __('More to read') }}">
@@ -64,7 +65,7 @@
                 </aside>
             @endif
         </article>
-        @if ($page->related !== [])
+        @if (($themeSettings['show_related'] ?? true) && $page->related !== [])
             @php
                 $near = array_column($page->related, 'item');
                 $from = array_unique(array_map(fn ($item): string => (string) $item->kicker?->url, $near));

@@ -54,7 +54,7 @@ node build.mjs                      # after any change to assets/
 node tests/version.mjs              # one version, within Teme's size limits
 php tests/body.php                  # what is read from an article's text
 php tests/body-random.php           # and that hostile text can't use it to bring code to life
-node tests/browser/preview.mjs      # balafama wearing Vervain, read-only, at 127.0.0.1:8197. Stop it when done. /?sections=health,news tries chosen sections; ?topics and ?one on a section try its subsections and a single story
+node tests/browser/preview.mjs      # balafama wearing Vervain, read-only, at 127.0.0.1:8197. Stop it when done. /?sections=health,news tries chosen sections; ?topics and ?one on a section try its subsections and a single story; ?off=show_share switches a setting off; /_try/ holds the rare pages (see preview.php)
 ```
 
 And from `balafama/`: `TEME_THEME_PATHS=workshop/themes/vervain php artisan teme:theme:check vervain`.

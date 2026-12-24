@@ -28,6 +28,19 @@ A section's subsections show as buttons under its name. Its description, written
 
 For a most-read list, add a Featured posts card to *Beside articles, lists and the front page*, with its pictures switched off, and it is numbered.
 
+Settings are under **Settings › Design**:
+
+| Setting | What it does |
+|---|---|
+| Publisher | The name in "A … publication" at the top, and in the copyright. Empty shows no line |
+| Show the site's name beside the logo | For a logo that is only a mark. The menu is deep green, so use a light logo |
+| Line at the foot of every page | Such as a note that the site gives no medical advice. Empty at first |
+| Set the words after a title's colon softer | On at first |
+| Set notes, numbered headings and lists of questions apart | On at first |
+| Show the share icons, the author box, more stories at the end | Each on at first |
+
+Comments follow what you choose in Teme: the theme only draws them.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE). The fonts are under the SIL Open Font License; their licences are in `public/fonts`. The icons of social networks are from Phosphor Icons (MIT).

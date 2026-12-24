@@ -68,6 +68,13 @@ $app->booted(function ($app): void {
         $region = fn (string $html, ?int $min = null): array => ['html' => $html, 'before' => '', 'after' => '', 'start' => '', 'end' => '', 'undeclared' => false, 'minWidth' => $min];
         $box = fn (int $w, int $h): string => '<span style="display:grid;place-items:center;width:min('.$w.'px,100%);aspect-ratio:'.$w.'/'.$h.';background:#f3f4f4">'.$w.' × '.$h.'</span>';
         $made = ['ad-top' => $region($box(970, 90)), 'ad-front' => $region($box(970, 90)), 'ad-box' => $region($box(300, 250)), 'ad-beside' => $region($box(300, 600), 1181)];
+        // Settings tried without saving: ?off=show_share,soft_titles switches some off, ?foot=words writes the line at the foot.
+        if (isset($_GET['off']) || isset($_GET['foot'])) {
+            $design = $app->make(\App\Domain\Design\SiteDesign::class);
+            $design->themeSettings();
+            $tried = array_fill_keys(array_filter(explode(',', $_GET['off'] ?? '')), false) + (isset($_GET['foot']) ? ['foot_note' => $_GET['foot'], 'publisher' => ''] : []);
+            (fn () => $this->themeSettings = $tried + $this->themeSettings)->call($design);
+        }
         // A section with subsections, and a list of one, which balafama has none of.
         if (isset($_GET['topics']) && $view->name() === 'theme::partials.topics') {
             $view->with('subject', (object) ['title' => 'Health', 'url' => '#', 'parent' => null, 'children' => array_map(fn (string $name): object => (object) ['name' => $name, 'url' => '#'], ['Disease', 'Pregnancy', 'Women', 'Conditions'])]);
@@ -87,6 +94,26 @@ $app->booted(function ($app): void {
             (fn () => $this->documents[$key] = $cards === [] ? null : ['type' => 'doc', 'content' => $cards])->call($regions);
         }
         (fn () => $this->drawn = $made + $this->drawn)->call($regions);
+    });
+});
+// Pages balafama has no real case of, drawn as Teme draws them: /_try/password, /_try/wrong, /_try/error,
+// /_try/busy, /_try/refused (a comment sent back) and /_try/thread (a later page of comments).
+$app->booted(function ($app): void {
+    $draw = fn (string $kind, object $model, int $status) => App\Http\Site\PublicPage::render(new App\Domain\Themes\ViewIntent($kind), $model, $status);
+    $app->make('router')->middleware('web')->get('/_try/{what}', function (string $what) use ($draw) {
+        $locked = new App\Domain\Site\ViewModels\ProtectedView('Notes for subscribers', 'post', '/_try/password', null);
+
+        $views = 'App\\Domain\\Site\\ViewModels\\';
+        $form = new ($views.'CommentFormView')(action: '#', path: '/x/', parentId: null, parentName: null, askWebsite: true, signedInOnly: false, keepIpDays: 90, standalone: true, values: ['text' => 'My words are kept.', 'name' => '', 'email' => 'not an address', 'url' => ''], errors: [['field' => 'name', 'target' => 'c-name', 'message' => 'Write your name.'], ['field' => 'email', 'target' => 'c-email', 'message' => 'Write an email address like name@example.com.']]);
+
+        return match ($what) {
+            'refused' => $draw('respond', new ($views.'RespondView')(title: 'Your comment wasn’t posted', heading: 'Your comment wasn’t posted', lead: ['Fix what is marked below, then post it again.'], context: null, hint: null, echoHtml: null, keep: null, form: $form, links: [['href' => '/', 'text' => 'Back to the story']]), 422),
+            'thread' => $draw('comments', new ($views.'CommentsPageView')(title: 'Vitamin D Deficiency: Causes and Treatment', url: '/', kicker: null, comments: new ($views.'CommentsView')(count: 58, open: false, current: 2, total: 3, depth: 3, items: [], pagination: new ($views.'Pagination')(2, 3, '#1', '#3', '/x/'), form: null)), 200),
+            'password' => $draw('protected', $locked, 200),
+            'wrong' => $draw('protected', $locked->withError('That isn’t the password. Check it and try again.'), 422),
+            'busy' => $draw('error', new App\Domain\Site\ViewModels\ErrorView(429), 429),
+            default => $draw('error', new App\Domain\Site\ViewModels\ErrorView(503), 503),
+        };
     });
 });
 $app->handleRequest(Illuminate\Http\Request::capture());

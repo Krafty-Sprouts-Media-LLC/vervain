@@ -5,6 +5,7 @@
 $view = file_get_contents(__DIR__.'/../views/partials/body.blade.php');
 preg_match('/^@php$(.*?)^@endphp$/ms', $view, $code) === 1 || exit("body.blade.php has no code to test.\n");
 $read = function (string $html) use ($code): string {
+    $themeSettings = [];
     eval($code[1]);
 
     return $text ?? $plain;

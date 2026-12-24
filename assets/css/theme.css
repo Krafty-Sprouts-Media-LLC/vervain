@@ -831,6 +831,11 @@
     .prose .scroll {
         overflow-x: auto;
     }
+    /* A table with no frame, in text left exactly as it came, scrolls by itself. */
+    .prose > table {
+        display: block;
+        overflow-x: auto;
+    }
     .prose table {
         width: 100%;
         border-collapse: collapse;
@@ -961,6 +966,268 @@
     }
     .story-main > .teme-region {
         margin-top: 40px;
+    }
+
+    /* Comments, and core's forms for writing one and for a password */
+    .comments {
+        margin-top: 56px;
+    }
+    .top + .comments {
+        margin-top: 0;
+    }
+    .comments > h2,
+    .teme-respond-title,
+    .answered h2 {
+        margin-bottom: 20px;
+        font-size: 1.75rem;
+        letter-spacing: -0.01em;
+    }
+    .quiet {
+        color: var(--soft);
+    }
+    .thread[hidden],
+    .comments [hidden] {
+        display: none;
+    }
+    .thread li {
+        padding-top: 24px;
+    }
+    .thread li + li {
+        margin-top: 24px;
+        border-top: 1px solid var(--line);
+    }
+    .thread > li:first-child {
+        padding-top: 0;
+    }
+    .thread ol {
+        margin-top: 24px;
+        padding-inline-start: 18px;
+        border-inline-start: 1px solid var(--line);
+    }
+    .thread ol li:first-child {
+        padding-top: 0;
+    }
+    .thread li:target > .comment,
+    .comment:target {
+        border-radius: 4px;
+        outline: 2px solid var(--ring);
+        outline-offset: 10px;
+    }
+    .comment header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .comment header p {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 12px;
+        align-items: baseline;
+        min-width: 0;
+    }
+    .initials {
+        display: grid;
+        flex: none;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1.5px solid var(--ring);
+        border-radius: 50%;
+        font: 400 0.9375rem/1 var(--title);
+    }
+    .comment b {
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+    .comment header a:hover,
+    .actions a:hover {
+        text-decoration: underline;
+    }
+    .comment time {
+        font-size: 0.875rem;
+        color: var(--soft);
+    }
+    .by-writer {
+        padding: 2px 8px;
+        border-radius: 4px;
+        background: var(--tint-deep);
+        font-size: 0.8125rem;
+        font-weight: 500;
+    }
+    .teme-comment-body {
+        margin-top: 10px;
+        overflow-wrap: anywhere;
+    }
+    .teme-comment-body > * + * {
+        margin-top: 0.9em;
+    }
+    .teme-comment-body a,
+    .comment.quiet a {
+        color: var(--link);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+    .actions {
+        display: flex;
+        gap: 20px;
+    }
+    .actions a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        color: var(--link);
+    }
+    .waiting,
+    .answered,
+    .teme-errors:not(p) {
+        margin-bottom: 20px;
+        padding: 16px 20px;
+        border-radius: var(--round);
+        background: var(--tint);
+    }
+    .teme-respond {
+        margin-top: 48px;
+    }
+    .thread .teme-respond {
+        margin-top: 20px;
+    }
+    .top + .comments > .teme-respond:first-child {
+        margin-top: 0;
+    }
+    .pages + .quiet {
+        margin-top: 24px;
+    }
+    .teme-comment-form,
+    .teme-guest,
+    .teme-password-form {
+        display: grid;
+        gap: 18px 20px;
+    }
+    .teme-password-form {
+        max-width: 420px;
+    }
+    .teme-field label {
+        font-weight: 600;
+    }
+    .teme-optional {
+        font-weight: 400;
+        color: var(--soft);
+    }
+    :is(.teme-hint, .teme-privacy, .teme-remember) {
+        font-size: 0.875rem;
+        color: var(--soft);
+    }
+    .teme-remember label {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        min-height: 28px;
+        font-size: 0.9375rem;
+        color: var(--ink);
+    }
+    .teme-remember input {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        margin: 1px 0 0;
+        accent-color: var(--menu);
+    }
+    .teme-field :is(input, textarea) {
+        display: block;
+        width: 100%;
+        min-height: 48px;
+        margin-top: 6px;
+        padding: 10px 16px;
+        border: 1px solid #7b8c86;
+        border-radius: 8px;
+        background: var(--paper);
+    }
+    .teme-field textarea {
+        resize: vertical;
+    }
+    .teme-field :is(input, textarea):hover {
+        border-color: var(--ink);
+    }
+    .teme-field [aria-invalid='true'] {
+        border-color: #a3261f;
+    }
+    .teme-error,
+    p.teme-errors {
+        margin-top: 4px;
+        font-size: 0.9375rem;
+        font-weight: 500;
+        color: #a3261f;
+    }
+    .teme-errors :is(h3, h4) {
+        font-size: 1.25rem;
+    }
+    .teme-errors li {
+        margin-top: 6px;
+    }
+    .teme-errors a,
+    .teme-replying a,
+    .top-say a {
+        color: var(--link);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+    .teme-submit {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+    }
+    .teme-submit .button {
+        min-height: 48px;
+        padding: 0 26px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--menu);
+        font-weight: 600;
+        color: #fff;
+    }
+    .teme-submit .button:hover {
+        background: var(--ink);
+    }
+    .teme-submit .button.quiet {
+        background: var(--tint);
+        color: var(--ink);
+    }
+    .teme-submit .button.quiet:hover {
+        background: var(--tint-deep);
+    }
+    .teme-submit [disabled] {
+        opacity: 0.6;
+    }
+    /* The trap for robots: no one sees it, and nothing reads it out. */
+    .teme-hp {
+        position: absolute;
+        inset-inline-start: -9999px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+    @media (min-width: 681px) {
+        .thread ol {
+            margin-inline-start: 20px;
+            padding-inline-start: 32px;
+        }
+        .teme-guest:not([hidden]) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .teme-guest > .teme-field:nth-child(3),
+        .teme-remember {
+            grid-column: 1 / -1;
+        }
+    }
+    @media (max-width: 680px) {
+        /* Deep replies stop moving in, or their words would have no room. */
+        .thread ol ol ol {
+            padding-inline-start: 0;
+            border: 0;
+        }
     }
 
     /* Beside the text: a list such as the most read, then the tall ad, which stays in view */

@@ -64,7 +64,12 @@
     "settings": [
         { "key": "publisher", "type": "text", "label": "Publisher", "description": "Shown at the top as “A … publication”. The sites it opens are the menu in the Publisher line place. Leave it empty to show no publisher.", "fieldset": "site", "default": "Krafty Sprouts Media" },
         { "key": "show_name_with_logo", "type": "boolean", "label": "Show the site's name beside the logo", "description": "For a logo that is only a mark. The logo sits on the deep green menu, so choose a light one.", "fieldset": "site", "default": false },
-        { "key": "foot_note", "type": "text", "label": "Line at the foot of every page", "description": "Such as a note that the site gives no medical advice. Leave it empty to show none.", "fieldset": "site", "default": "" }
+        { "key": "foot_note", "type": "text", "label": "Line at the foot of every page", "description": "Such as a note that the site gives no medical advice. Leave it empty to show none.", "fieldset": "site", "default": "" },
+        { "key": "soft_titles", "type": "boolean", "label": "Set the words after a title's colon softer", "description": "So “Vitamin D Deficiency: Causes and Treatment” reads in two steps.", "fieldset": "site", "default": true },
+        { "key": "read_writing", "type": "boolean", "label": "Set notes, numbered headings and lists of questions apart", "description": "Found in the writing: a paragraph that opens with a bold label such as “Key Insight:”, headings numbered 1, 2, 3, and a part whose smaller headings are all questions.", "fieldset": "content", "default": true },
+        { "key": "show_share", "type": "boolean", "label": "Show the share icons", "fieldset": "content", "default": true },
+        { "key": "show_author_box", "type": "boolean", "label": "Show the author box", "description": "Under the article, for each writer who has written a bio.", "fieldset": "content", "default": true },
+        { "key": "show_related", "type": "boolean", "label": "Show more stories at the end", "fieldset": "content", "default": true }
     ],
     "assets": {
         "manifest": "public/build/manifest.json",

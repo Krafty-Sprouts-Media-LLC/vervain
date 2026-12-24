@@ -2,7 +2,7 @@
     An article's text, given $html, with three things read from the writing itself, so nothing needs marking up:
     a paragraph that opens with a bold label such as "Key Insight:" is set as a note; headings numbered 1, 2, 3 get
     their number in a ring; and a part whose smaller headings are all questions folds, one question to a line.
-    It works on the finished HTML, because what a plugin adds, such as an ad, is only there.
+    A site can switch all three off. It works on the finished HTML, because what a plugin adds, such as an ad, is only there.
 --}}
 @php
     // Only tags written the plain, normal way may be rewritten. Comments, scripts, drawings and the like, and a tag with a
@@ -14,7 +14,7 @@
     [$attributes, $simple] = [sprintf($attribute, ''), sprintf($attribute, '<>')];
     $raw = 'script|style|textarea|title|iframe|xmp|noembed|noframes|plaintext';
     $own = 'svg|math|noscript';
-    [$aside, $odd] = [[], false];
+    [$aside, $odd] = [[], ! ($themeSettings['read_writing'] ?? true)];
     $sealed = preg_match('/[\x00-\x08\x0B\x0E-\x1F]/', $html) !== 0 ? null : preg_replace_callback(
         '~<!--(?!-?>)(?:(?!--!?>).)*+-->'
         .'|<('.$raw.')\b'.$attributes.'(?:(?!</\1|<!--).)*+</\1'.$s.'*+>'
