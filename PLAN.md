@@ -13,7 +13,7 @@ What is done, what is next, and what the owner decided.
 | 2 | The front page: lead, newest, a layout for each section, the ad places | Done, 24/12/2026 |
 | 3 | Section, all stories, writer, search, plain page and "page not found", with page numbers | Done, 24/12/2026 |
 | 4 | Comments, password pages, error pages and the theme's settings | Done, 24/12/2026 |
-| 5 | Checks on real content in every language, screenshots and version 0.1.0 | Built 24/12/2026. The release itself waits for the owner's yes |
+| 5 | Checks on real content in every language, screenshots and version 0.1.0 | Done. 0.1.0 released 24/12/2026 on the owner's yes |
 
 ## Decided
 
