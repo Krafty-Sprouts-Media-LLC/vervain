@@ -1,0 +1,23 @@
+# Vervain
+
+A clear magazine theme for [Teme](https://github.com/temecms/teme), for sites about health. Vervain is a garden plant that people have long used as a remedy.
+
+It was designed for [Salusian](https://salusian.com/), by [Krafty Sprouts Media](https://kraftysprouts.com). Any Teme site will be able to use it.
+
+> **Not ready to install.** The design is approved and the theme will be built in stages. [PLAN.md](PLAN.md) says what is done and what is next.
+
+## What it will look like
+
+- **A deep green side menu** that stays in view on computers: the logo, search, the site's sections, its languages and its follow icons. Phones get a bar with a menu and a search button.
+- **A front page** that opens on the lead story with the newest beside and under it, then gives each section a layout of its own.
+- **Articles** in one comfortable reading column, with a place beside it for a list such as the most read.
+- **Section, writer, search, plain and "page not found" pages,** with page numbers on every list.
+- **More than one language:** a small switch in the menu, which on an article offers only the languages it can be read in.
+- **A line at the top** that says who publishes the site and opens a list of its sister sites.
+- **Places for ads** that belong to no ad network and take no room while they are empty.
+
+White pages, near-black text and one deep green. Titles are set in Marcellus, everything else in Commissioner.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

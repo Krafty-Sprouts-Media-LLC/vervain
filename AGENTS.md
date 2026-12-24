@@ -1,0 +1,42 @@
+# AGENTS.md: Vervain
+
+Read this before changing the theme. The workshop's own rules are in `../../AGENTS.md`.
+
+## What this is
+
+A magazine theme for Teme (`krafty-sprouts/vervain`, code `vervain`), designed for salusian.com and meant for any Teme site.
+
+`PLAN.md` says what is done, what is next and what the owner decided. `README.md` is for the people who run a site.
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `PLAN.md` | The stages, the owner's decisions and the open questions |
+| `CHANGELOG.md` | What changed, for the people who run a site |
+| `design/` | The approved design as working pages. Open `design/index.html` in a browser. **Not in the repository:** it holds a site's own articles, so git ignores it |
+
+In `design/`, `css/salusian.css` is the whole look, `js/site.js` draws the pages, `js/words.js` holds the words in five languages, and `js/stories.js` and `articles/` hold the sample content. Add `?noads` to a page to see it with its ad places empty, and `?pages=24&page=12` to `section.html` to see a long archive.
+
+## Rules
+
+1. **One stage at a time.** Build only the stage the owner said yes to, show it, and stop.
+2. **The design and the theme match.** A change the owner asks for goes into both, or into `PLAN.md` with the reason.
+3. **It is not Wari in green.** Vervain shares Wari's calm and its side menu and nothing else. Never copy Wari's layouts or styles into it.
+4. **A new version of the design goes in new files.** Never build one over another.
+5. **Only what Teme gives a theme:** the view data and `<x-teme::…>` components in `docs/reference/theme.md`. Never Teme's own `App\` classes.
+6. **No Tailwind, no Alpine, no libraries, no inline scripts.** Pages work with no script; the script only adds to them. Follow Livery (`../livery`), which is built this way.
+7. **Ads belong to no network.** The places are regions, and an empty one shows nothing.
+8. **Menus and categories are the owner's.** Draw what they give and change neither.
+9. **Invent no words for the site:** no slogans, no made-up counts or claims, no "medically reviewed" unless the site says who did it.
+10. **Never show a headline in a language other than the page's.**
+11. **Every printed word goes through `__()`,** in plain English.
+12. **Never commit a site's articles, people or pictures.** This repository is meant to be public.
+13. **Never run Teme's tests on balafama.** They empty its database.
+14. **A release waits for the owner's yes, every time.**
+
+A gap in Teme goes on temecms/teme's issues and into a `FINDINGS.md` here, never worked around in silence.
+
+## Talking to the owner
+
+Plain words, no jargon, short. Say what was not checked.

@@ -1,0 +1,63 @@
+# Plan
+
+What is done, what is next, and what the owner decided.
+
+**The theme is built one stage at a time.** Each stage ends with something to look at, and the next starts only on the owner's yes.
+
+## Stages
+
+| Stage | What | State |
+|---|---|---|
+| 0 | The design, the name, the folder and these documents | Done, 24/12/2026 |
+| 1 | The frame of every page (side menu, phone bar, publisher's line, footer, top ad) and the article page | Next |
+| 2 | The front page: lead, newest, a layout for each section, the ad places | |
+| 3 | Section, all stories, writer, search, plain page and "page not found", with page numbers | |
+| 4 | Comments, password pages, error pages and the theme's settings | |
+| 5 | Checks on real content in every language, screenshots and version 0.1.0 | |
+
+## Decided
+
+The design in `design/` is the fourth, and the one the owner approved. These are the choices behind it.
+
+**Every page**
+
+- A theme of its own. It keeps Wari's side menu and calm, and must not look like a copy of it.
+- White pages; the side menu is a deep green.
+- The top ad is above everything else in the page's column. The publisher's line is right under it, on every page.
+- The publisher's line opens a list of sister sites. It appears nowhere else.
+- Follow icons are in the side menu; phones show them in the footer too, because the menu is folded away there.
+- Languages are a small list in the side menu. No page shows headlines in another language, or a line or box pointing to translations. On an article the list holds only the languages it can be read in, and disappears when there is only one.
+
+**Front page**
+
+- Every section shows. A section with a single story keeps it for its own place.
+- It ends with a button to all stories, not page numbers.
+
+**Articles**
+
+- No contents list.
+- The picture is as wide as the text, and the side column starts beside it.
+- Sharing is Facebook, X and Pinterest icons, and Copy link.
+
+**Lists**
+
+- A section page opens with one large story, then a list. Its topics are buttons under the title.
+- Pages are numbered on sections, all stories, writers and search. Long rows shorten: 1 … 11 12 13 … 24.
+- A section with one story fills its page with the newest from the others.
+
+**Ads**
+
+| Place | Computers | Phones |
+|---|---|---|
+| Above every page, except plain pages and "page not found" | 970 × 90 | 320 × 100 |
+| Between sections on the front page | 970 × 90 | 320 × 100 |
+| Beside the stories, on the front page and lists | 300 × 250 | 300 × 250 |
+| Beside the article, staying in view | 300 × 600 | not shown |
+| Inside the article | Ad Placr's work, not the theme's | the same |
+
+## Open
+
+- **The fonts.** Marcellus and Commissioner come from Google in the design. The theme must carry its own copies, and the owner has to agree to the download.
+- **Which sections the front page shows, and in what order.** Teme's way of choosing them has to be settled in stage 2.
+- **Dark mode.** The first Salusian demo had one; this design has none. The owner has not said either way.
+- **From the owner, for salusian.com:** its social addresses, the text of its About, Contact and policy pages, and its writers' names.
