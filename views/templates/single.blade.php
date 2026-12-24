@@ -32,11 +32,7 @@
     <div class="in">
         <article class="story{{ $beside ? '' : ' alone' }}">
             <header class="story-head">
-                @if (count($page->breadcrumbs ?? []) > 1)
-                    <nav aria-label="{{ __('Breadcrumb') }}">
-                        <ol class="trail">@foreach (array_slice($page->breadcrumbs, 0, -1) as $crumb)<li><a href="{{ $crumb->url }}">{{ $crumb->name }}</a></li>@endforeach</ol>
-                    </nav>
-                @endif
+                @include('theme::partials.trail', ['crumbs' => $page->breadcrumbs])
                 <x-teme::around-title where="before" />
                 <h{{ $level }}>@include('theme::partials.name', ['title' => $page->title])</h{{ $level }}>
                 <x-teme::around-title where="after" />

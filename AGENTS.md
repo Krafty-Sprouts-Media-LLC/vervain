@@ -17,7 +17,7 @@ A magazine theme for Teme (`krafty-sprouts/vervain`, code `vervain`), designed f
 | `teme-theme.json` | The manifest: menus, regions, settings, colours, version |
 | `views/layouts/base.blade.php` | Every page's frame |
 | `views/templates/` | One file for each kind of page |
-| `views/partials/` | The pieces. Each opens with a comment saying what it is given. `tale` is a story, `dept` a section of the front page |
+| `views/partials/` | The pieces. Each opens with a comment saying what it is given. `tale` is a story, `dept` a section of the front page, `listing` every other list |
 | `lang/` | The theme's words in Spanish, German, Portuguese and French. A new word goes in all four |
 | `assets/` | The sources of the stylesheet and the script |
 | `public/build/` | What `node build.mjs` writes. Committed, never edited by hand |
@@ -54,7 +54,7 @@ node build.mjs                      # after any change to assets/
 node tests/version.mjs              # one version, within Teme's size limits
 php tests/body.php                  # what is read from an article's text
 php tests/body-random.php           # and that hostile text can't use it to bring code to life
-node tests/browser/preview.mjs      # balafama wearing Vervain, read-only, at 127.0.0.1:8197. Stop it when done. /?sections=health,news tries chosen sections
+node tests/browser/preview.mjs      # balafama wearing Vervain, read-only, at 127.0.0.1:8197. Stop it when done. /?sections=health,news tries chosen sections; ?topics and ?one on a section try its subsections and a single story
 ```
 
 And from `balafama/`: `TEME_THEME_PATHS=workshop/themes/vervain php artisan teme:theme:check vervain`.

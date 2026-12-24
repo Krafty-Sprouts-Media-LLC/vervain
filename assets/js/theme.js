@@ -1,7 +1,8 @@
-// Vervain's script. Every page works without it: it names the search field, moves Search to it, folds the
+// Vervain's script. Every page works without it: it names the search fields, moves Search to it, folds the
 // publisher's list and copies a story's link.
 const find = document.querySelector('.find input');
-if (find) find.placeholder = find.labels[0]?.textContent ?? '';
+for (const field of document.querySelectorAll('.find input, .ask input'))
+    field.placeholder = field.labels[0]?.textContent ?? '';
 
 // The phone bar's Search opens the menu by itself; this puts the reader in its field.
 const menu = document.getElementById('menu');

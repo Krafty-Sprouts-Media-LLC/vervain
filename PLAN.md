@@ -10,9 +10,9 @@ What is done, what is next, and what the owner decided.
 |---|---|---|
 | 0 | The design, the name, the folder and these documents | Done, 24/12/2026 |
 | 1 | The frame of every page (side menu, phone bar, publisher's line, footer, top ad) and the article page | Done, 24/12/2026 |
-| 2 | The front page: lead, newest, a layout for each section, the ad places | Built 24/12/2026, waiting for the owner to see it |
-| 3 | Section, all stories, writer, search, plain page and "page not found", with page numbers | Next, on the owner's yes |
-| 4 | Comments, password pages, error pages and the theme's settings | |
+| 2 | The front page: lead, newest, a layout for each section, the ad places | Done, 24/12/2026 |
+| 3 | Section, all stories, writer, search, plain page and "page not found", with page numbers | Built 24/12/2026, waiting for the owner to see it |
+| 4 | Comments, password pages, error pages and the theme's settings | Next, on the owner's yes |
 | 5 | Checks on real content in every language, screenshots and version 0.1.0 | |
 
 ## Decided
@@ -44,7 +44,7 @@ The design in `design/` is the fourth, and the one the owner approved. These are
 
 **Lists**
 
-- A section page opens with one large story, then a list. Its topics are buttons under the title.
+- A section page opens with one large story, then a list. Its topics, which are its subsections, are buttons under the title.
 - Pages are numbered on sections, all stories, writers and search. Long rows shorten: 1 … 11 12 13 … 24.
 - A section with one story fills its page with the newest from the others.
 
@@ -66,6 +66,9 @@ The design in `design/` is the fourth, and the one the owner approved. These are
 - **The word "Advertisement" stands above each ad,** because a real ad covers the grey box the design wrote it in.
 - **In a large place, a story with no picture is its title on a tint,** not a big empty block.
 - **The button says "More stories"** and leads to the older ones, because the newest are already on the page.
+- **Topics are subsections.** The design took them from tags, but Teme tells a theme only a section's subsections.
+- **There is no page of its own for all stories** on a site whose front page is its latest stories: the button there leads to the older ones, listed the same way. A site with a separate posts page gets the design's page.
+- **"Page not found" has a search field,** and its way home is a quiet button beside it.
 - **The line about medical advice is a setting,** empty until the site writes one.
 
 ## Open

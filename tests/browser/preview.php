@@ -2,7 +2,8 @@
 
 // balafama wearing Vervain, to look at while building: node tests/browser/preview.mjs starts it. Read-only and GET only.
 // The active theme, the menus, the languages and the made-up regions are set in this process's memory, never saved, and
-// the page cache is off. ?sections=health,news fills the front page's sections with a Featured posts card for each category named. ?bare leaves the made-up regions and languages out; ?lang=de words the page in German.
+// the page cache is off. ?sections=health,news fills the front page's sections with a Featured posts card for each
+// category named; ?topics gives a section subsections, and ?one leaves a list one story. ?bare leaves the made-up regions and languages out; ?lang=de words the page in German.
 // It uses Teme's own classes, as Livery's preview does, so a Teme update may break it. It never ships.
 $root = getenv('TEME_ROOT') ?: throw new RuntimeException('Start it with tests/browser/preview.mjs.');
 $theme = dirname(__DIR__, 2);
@@ -47,7 +48,7 @@ $app->booted(function ($app): void {
         'footer' => ['label' => 'f', 'tree' => [$link('About', '/about/'), $link('Editorial policy', '/editorial/'), $link('Contact', '/contact/'), $link('Privacy policy', '/privacy/')]],
         'social' => ['label' => 's', 'tree' => [$link('Facebook', 'https://facebook.com/example', 'facebook'), $link('X', 'https://x.com/example', 'x'), $link('Pinterest', 'https://www.pinterest.com/example/', 'none')]],
     ];
-    Illuminate\Support\Facades\View::creator('theme::*', function () use ($app, $slots): void {
+    Illuminate\Support\Facades\View::creator('theme::*', function ($view) use ($app, $slots): void {
         if (isset($_GET['lang'])) {
             $app->setLocale($_GET['lang']);
         }
@@ -67,6 +68,13 @@ $app->booted(function ($app): void {
         $region = fn (string $html, ?int $min = null): array => ['html' => $html, 'before' => '', 'after' => '', 'start' => '', 'end' => '', 'undeclared' => false, 'minWidth' => $min];
         $box = fn (int $w, int $h): string => '<span style="display:grid;place-items:center;width:min('.$w.'px,100%);aspect-ratio:'.$w.'/'.$h.';background:#f3f4f4">'.$w.' × '.$h.'</span>';
         $made = ['ad-top' => $region($box(970, 90)), 'ad-front' => $region($box(970, 90)), 'ad-box' => $region($box(300, 250)), 'ad-beside' => $region($box(300, 600), 1181)];
+        // A section with subsections, and a list of one, which balafama has none of.
+        if (isset($_GET['topics']) && $view->name() === 'theme::partials.topics') {
+            $view->with('subject', (object) ['title' => 'Health', 'url' => '#', 'parent' => null, 'children' => array_map(fn (string $name): object => (object) ['name' => $name, 'url' => '#'], ['Disease', 'Pregnancy', 'Women', 'Conditions'])]);
+        }
+        if (isset($_GET['one']) && $view->name() === 'theme::partials.listing') {
+            $view->with('items', array_slice(array_values(array_filter($view->getData()['items'], fn ($item): bool => $item->image !== null)), 0, 1))->with('pagination', new App\Domain\Site\ViewModels\Pagination(1, 1, null, null));
+        }
         // Regions of Featured posts cards are given as published documents, so Teme draws them as it would the site's own.
         $regions = $app->make(App\Domain\Regions\Regions::class);
         $card = fn (string $id, ?string $heading, array $more): array => ['type' => 'featured-posts', 'attrs' => ['id' => $id, 'heading' => $heading, 'source' => 'latest', 'items' => [], 'type' => 'post', 'termId' => null, 'count' => 5, 'images' => true, ...$more]];

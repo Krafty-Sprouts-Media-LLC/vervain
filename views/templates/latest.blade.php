@@ -2,7 +2,7 @@
     The front page: the lead, up to three of the newest, the sections, then a way to the older stories.
     The sections are the site's own Featured posts cards when it has placed some in the Front page sections region.
     Until then the newest stories are grouped by the section each is filed under, so the page is whole with nothing set up.
-    Every story is shown once. Later pages are a plain list.
+    Every story is shown once. Later pages, and a posts page away from the front, are a list like a section's.
 --}}
 @extends('theme::layouts.base')
 
@@ -23,20 +23,20 @@
         @endphp
     @endregionHasContent
     <div class="in">
-        @if ($page->lead === null)
-            <header class="story-head">
-                <h{{ $isFront ? 2 : 1 }}>{{ $page->feed->subject?->title ?? __('Latest stories') }}</h{{ $isFront ? 2 : 1 }}>
+        @if (! $isFront || $page->lead === null)
+            @php
+                $level = $isFront ? 2 : 1;
+                $all = $page->lead === null ? $feed : [$page->lead, ...$rest];
+            @endphp
+            <header class="top">
+                @include('theme::partials.trail', ['crumbs' => $page->breadcrumbs])
+                <h{{ $level }}>{{ $page->feed->subject?->title ?? __('Latest stories') }}</h{{ $level }}>
             </header>
-            @if ($feed === [])
-                <p>{{ __('Nothing published yet.') }}</p>
+            @if ($all === [])
+                <p class="nothing">{{ __('Nothing published yet.') }}</p>
+            @else
+                @include('theme::partials.listing', ['items' => $all, 'pagination' => $page->feed->pagination, 'level' => $level + 1, 'lead' => $page->lead !== null])
             @endif
-            <div class="three">
-                @foreach ($feed as $item)
-                    @include('theme::partials.card', ['item' => $item])
-                    <x-teme::between-items :after="$loop->iteration" :last="$loop->last" />
-                @endforeach
-            </div>
-            @include('theme::partials.pages', ['pagination' => $page->feed->pagination])
         @else
             @php
                 $of = fn ($item): string => (string) $item->kicker?->url;
@@ -77,9 +77,6 @@
                 $shown = $chosen ? (array) request()->attributes->get('vervain.shown', []) : [];
                 $plain = array_values(array_filter($plain, fn ($item): bool => ! in_array($item->url, $shown, true)));
             @endphp
-            @if (! $isFront)
-                <h1 class="sr-only">{{ $page->feed->subject?->title ?? __('Latest stories') }}</h1>
-            @endif
             @include('theme::partials.tale', ['item' => $page->lead, 'as' => 'lead', 'words' => true, 'level' => 2, 'priority' => true])
             @if ($newest !== [])
                 <div class="newest" style="--n:{{ count($newest) }}">

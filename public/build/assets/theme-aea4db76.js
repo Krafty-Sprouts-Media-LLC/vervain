@@ -1,5 +1,6 @@
 const find = document.querySelector('.find input');
-if (find) find.placeholder = find.labels[0]?.textContent ?? '';
+for (const field of document.querySelectorAll('.find input, .ask input'))
+field.placeholder = field.labels[0]?.textContent ?? '';
 const menu = document.getElementById('menu');
 let toSearch = false;
 document.querySelector('[data-find]')?.addEventListener('click', () => (toSearch = true));

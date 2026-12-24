@@ -10,5 +10,6 @@ Being built in stages. So far:
 - The article page: one wide column for the picture and the text, share icons, and more stories at the end.
 - Notes such as "Key Insight:", numbered headings and lists of questions are found in the writing and set apart, in five languages.
 - The front page: the lead story, the newest, then the sections, which take turns between two layouts. It fills itself from the newest stories, or from Featured posts cards placed under Content › Regions. No story shows twice.
-- A place for a list such as the most read, beside articles and on the front page, a place after the article, and four places for ads: the top of every page, between sections and beside the stories on the front page, and beside the article on computers. An empty place shows nothing.
+- Section, tag and date pages, a writer's page, search, plain pages and "page not found". A section opens on one large story, then lists a story to a line, with numbered pages; a section with one story fills its page with the newest from elsewhere.
+- A place for a list such as the most read, beside articles, lists and on the front page, a place after the article, and four places for ads: the top of every page, between sections on the front page, beside the stories on the front page and lists, and beside the article on computers. An empty place shows nothing.
 - Four menus: the side menu, the publisher's sister sites, the footer and the follow icons.

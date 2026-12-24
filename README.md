@@ -24,6 +24,8 @@ Menus go under **Content › Navigation**: the side menu, the publisher's sister
 
 The front page needs nothing: it groups the newest stories under their sections. To choose the sections yourself, open *Front page sections* under **Content › Regions** and add one **Featured posts** card for each: write its heading, and choose the latest posts of its category. Four to a section works well.
 
+A section's subsections show as buttons under its name. Its description, written in its settings, shows there too.
+
 For a most-read list, add a Featured posts card to *Beside articles, lists and the front page*, with its pictures switched off, and it is numbered.
 
 ## Licence

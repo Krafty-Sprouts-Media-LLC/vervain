@@ -288,7 +288,7 @@
         font-size: 0.75rem;
         overflow: hidden;
     }
-    .find [role='listbox'] {
+    :is(.find, .ask) [role='listbox'] {
         position: absolute;
         inset-inline: 0;
         top: calc(100% + 6px);
@@ -299,14 +299,14 @@
         color: var(--ink);
         box-shadow: 0 12px 32px #0006;
     }
-    .find [role='option'] {
+    :is(.find, .ask) [role='option'] {
         padding: 10px 12px;
         border-radius: 6px;
         font-size: 0.9375rem;
         line-height: 1.35;
         cursor: pointer;
     }
-    .find [role='option']:is(:hover, [aria-selected='true']) {
+    :is(.find, .ask) [role='option']:is(:hover, [aria-selected='true']) {
         background: var(--tint-deep);
     }
     /* With no script to name the field, its label shows in it until the reader is there. */
@@ -1481,6 +1481,178 @@
         }
     }
 
+    /* The top of a list, and of a search */
+    .top {
+        padding-bottom: 30px;
+    }
+    .top :is(h1, h2) {
+        font-size: clamp(2.25rem, 1.2rem + 2.6vw, 3.75rem);
+        line-height: 1.05;
+        letter-spacing: -0.015em;
+    }
+    .top-say {
+        max-width: 42rem;
+        margin-top: 14px;
+        font-size: 1.0625rem;
+        color: var(--soft);
+        text-wrap: pretty;
+    }
+    .topics {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 20px;
+    }
+    .pick[aria-current] {
+        background: var(--menu);
+        color: #fff;
+    }
+    .found {
+        margin-top: 14px;
+        color: var(--soft);
+    }
+    .nothing {
+        font-size: 1.125rem;
+        color: var(--soft);
+    }
+    .writer {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+    }
+    .writer img {
+        flex: none;
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+    .ask {
+        position: relative;
+        display: flex;
+        gap: 10px;
+        max-width: 680px;
+        margin-top: 20px;
+    }
+    .ask label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .ask input {
+        flex: 1;
+        min-width: 0;
+        height: 48px;
+        padding: 0 16px;
+        border: 1px solid #7b8c86;
+        border-radius: 8px;
+        background: var(--paper);
+        appearance: none;
+    }
+    .ask input:hover {
+        border-color: var(--ink);
+    }
+    .ask button {
+        min-height: 48px;
+        padding: 0 26px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--menu);
+        font-weight: 600;
+        color: #fff;
+    }
+    .ask button:hover {
+        background: var(--ink);
+    }
+    .lost .pick {
+        margin-top: 20px;
+    }
+
+    /* A list: a story to a line, with what the site puts beside them */
+    .lead + .listing {
+        margin-top: 46px;
+    }
+    .listing {
+        display: grid;
+        gap: 48px 52px;
+        align-items: start;
+    }
+    .rows {
+        display: grid;
+        gap: 34px;
+        min-width: 0;
+    }
+    .rows .head {
+        margin-bottom: -8px;
+    }
+    .row {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr);
+        column-gap: 16px;
+        align-items: start;
+    }
+    .row .pic {
+        aspect-ratio: 1;
+    }
+    .row .pic.none {
+        font-size: 3rem;
+    }
+    .row :is(h2, h3) {
+        font-size: 1.1875rem;
+        line-height: 1.22;
+    }
+    .match {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+        font-size: 0.9375rem;
+    }
+    .say mark {
+        background: var(--tint-deep);
+        color: var(--ink);
+    }
+    @media (max-width: 680px) {
+        .row .say:not(.match) {
+            display: none;
+        }
+    }
+    @media (min-width: 681px) {
+        .writer img {
+            width: 104px;
+            height: 104px;
+        }
+        .lead + .listing {
+            margin-top: 60px;
+        }
+        .row {
+            grid-template-columns: minmax(0, 290px) minmax(0, 1fr);
+            column-gap: 28px;
+            align-items: center;
+        }
+        .row .pic {
+            aspect-ratio: 3 / 2;
+        }
+        .row .pic.none {
+            font-size: 4.5rem;
+        }
+        .row :is(h2, h3) {
+            font-size: 1.625rem;
+            line-height: 1.16;
+        }
+    }
+    @media (min-width: 1181px) {
+        .listing:has(> .beside) {
+            grid-template-columns: minmax(0, 1fr) 300px;
+        }
+        .listing > .beside {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
     /* Numbered pages */
     .pages,
     .pages ol {
@@ -1489,7 +1661,7 @@
         gap: 8px;
     }
     .pages {
-        margin-top: 44px;
+        margin-top: 10px;
     }
     .pages :is(.pick, span) {
         padding-inline: 8px;
@@ -1502,15 +1674,14 @@
         place-items: center;
         min-height: 44px;
     }
-    .pages [aria-current] {
-        background: var(--menu);
-        color: #fff;
-    }
     @media (max-width: 680px) {
         .pages ol {
             order: -1;
             flex-basis: 100%;
             justify-content: center;
+        }
+        .pages .far {
+            display: none;
         }
         .pages .step {
             flex: 1;
