@@ -1,0 +1,2 @@
+{{-- A story's picture as a link, given $item, $context (its image context) and optionally $priority. With no picture, the first letter or number of its title stands in, so a row stays even. --}}
+<a class="pic{{ $item->image === null ? ' none' : '' }}" href="{{ $item->url }}" tabindex="-1" aria-hidden="true">@if ($item->image !== null)<x-teme::image :id="$item->image->id" :context="$context" :priority="$priority ?? false" :decorative="true" />@else<span>{{ preg_match('/\p{N}+|\p{L}/u', $item->title, $first) === 1 ? mb_strtoupper($first[0]) : '' }}</span>@endif</a>

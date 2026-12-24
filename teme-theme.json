@@ -17,8 +17,9 @@
         "content": "(min-width: 52rem) 780px, 100vw",
         "wide": "(min-width: 52rem) 780px, 100vw",
         "feature": "(min-width: 52rem) 780px, 100vw",
-        "card": "(min-width: 43rem) 30vw, 112px",
-        "thumb": "76px",
+        "card": "(min-width: 43rem) 38vw, 100vw",
+        "lead": "(min-width: 43rem) 48vw, 100vw",
+        "thumb": "168px",
         "avatar": "64px",
         "logo": "200px"
     },
@@ -51,9 +52,12 @@
         "social": "Follow icons"
     },
     "regions": {
-        "beside": { "label": "Beside the article, such as most read", "max": 3 },
+        "front-sections": { "label": "Front page sections: one Featured posts card for each", "max": 12 },
+        "beside": { "label": "Beside articles, lists and the front page, such as most read", "max": 3 },
         "after-content": { "label": "After the article", "max": 5 },
         "ad-top": { "label": "Top of every page", "group": "Ad placements", "size": "970x90", "max": 3 },
+        "ad-front": { "label": "Between sections on the front page", "group": "Ad placements", "size": "970x90", "max": 3 },
+        "ad-box": { "label": "Beside the stories, on the front page and lists", "group": "Ad placements", "size": "300x250", "max": 3 },
         "ad-beside": { "label": "Beside the article, computers only", "group": "Ad placements", "size": "300x600", "minWidth": 1181, "max": 3 }
     },
     "settings": [

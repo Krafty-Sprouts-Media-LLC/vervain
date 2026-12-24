@@ -2,7 +2,7 @@
 
 // balafama wearing Vervain, to look at while building: node tests/browser/preview.mjs starts it. Read-only and GET only.
 // The active theme, the menus, the languages and the made-up regions are set in this process's memory, never saved, and
-// the page cache is off. ?bare leaves the made-up regions and languages out; ?lang=de words the page in German.
+// the page cache is off. ?sections=health,news fills the front page's sections with a Featured posts card for each category named. ?bare leaves the made-up regions and languages out; ?lang=de words the page in German.
 // It uses Teme's own classes, as Livery's preview does, so a Teme update may break it. It never ships.
 $root = getenv('TEME_ROOT') ?: throw new RuntimeException('Start it with tests/browser/preview.mjs.');
 $theme = dirname(__DIR__, 2);
@@ -64,12 +64,21 @@ $app->booted(function ($app): void {
             $versions = array_map(fn (array $l): App\Domain\Site\ViewModels\Alternate => new App\Domain\Site\ViewModels\Alternate($l[0], $l[1], url('/?lang='.$l[0]), $l[0] === 'en', $l[0] === 'en'), [['en', 'English'], ['es', 'Español'], ['de', 'Deutsch']]);
             (fn () => $this->alternates = $versions)->call($found);
         }
-        $titles = ['Lymphatic Filariasis (Elephantiasis): <i>What It Is, How It Spreads, and How It Is Treated</i>', 'STI vs STD: <i>The Key Difference and Why It Changes How You Get Tested</i>', 'Vitamin D Deficiency 101: <i>Causes, Symptoms, and Treatment</i>', '22 Concussion Types Explained', 'Birth Control Pros and Cons'];
-        $list = '<section class="list ranks"><h2>Most read</h2><ol>'.implode('', array_map(fn (string $t): string => '<li><a href="/">'.$t.'</a></li>', $titles)).'</ol></section>';
         $region = fn (string $html, ?int $min = null): array => ['html' => $html, 'before' => '', 'after' => '', 'start' => '', 'end' => '', 'undeclared' => false, 'minWidth' => $min];
         $box = fn (int $w, int $h): string => '<span style="display:grid;place-items:center;width:min('.$w.'px,100%);aspect-ratio:'.$w.'/'.$h.';background:#f3f4f4">'.$w.' × '.$h.'</span>';
-        $made = ['beside' => $region($list), 'ad-top' => $region($box(970, 90)), 'ad-beside' => $region($box(300, 600))];
-        (fn () => $this->drawn = $made + $this->drawn)->call($app->make(App\Domain\Regions\Regions::class));
+        $made = ['ad-top' => $region($box(970, 90)), 'ad-front' => $region($box(970, 90)), 'ad-box' => $region($box(300, 250)), 'ad-beside' => $region($box(300, 600), 1181)];
+        // Regions of Featured posts cards are given as published documents, so Teme draws them as it would the site's own.
+        $regions = $app->make(App\Domain\Regions\Regions::class);
+        $card = fn (string $id, ?string $heading, array $more): array => ['type' => 'featured-posts', 'attrs' => ['id' => $id, 'heading' => $heading, 'source' => 'latest', 'items' => [], 'type' => 'post', 'termId' => null, 'count' => 5, 'images' => true, ...$more]];
+        $documents = ['beside' => [$card('01J00000000000000000000001', 'Most read', ['images' => false])], 'front-sections' => []];
+        foreach (array_filter(explode(',', $_GET['sections'] ?? '')) as $i => $slug) {
+            $documents['front-sections'][] = $card(sprintf('01J%023d', 10 + $i), null, ['count' => 4, 'termId' => Illuminate\Support\Facades\DB::table('terms')->where('slug', $slug)->value('id')]);
+        }
+        foreach ($documents as $name => $cards) {
+            $key = App\Domain\Regions\RegionDeclarations::slug('vervain', $name).'|'.$app->make(App\Domain\Languages\PageLanguage::class)->stored();
+            (fn () => $this->documents[$key] = $cards === [] ? null : ['type' => 'doc', 'content' => $cards])->call($regions);
+        }
+        (fn () => $this->drawn = $made + $this->drawn)->call($regions);
     });
 });
 $app->handleRequest(Illuminate\Http\Request::capture());

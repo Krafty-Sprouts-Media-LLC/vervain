@@ -18,6 +18,14 @@ It was designed for [Salusian](https://salusian.com/), by [Krafty Sprouts Media]
 
 White pages, near-black text and one deep green. Titles are set in Marcellus, everything else in Commissioner.
 
+## Set it up
+
+Menus go under **Content › Navigation**: the side menu, the publisher's sister sites, the footer and the follow icons. Each is optional.
+
+The front page needs nothing: it groups the newest stories under their sections. To choose the sections yourself, open *Front page sections* under **Content › Regions** and add one **Featured posts** card for each: write its heading, and choose the latest posts of its category. Four to a section works well.
+
+For a most-read list, add a Featured posts card to *Beside articles, lists and the front page*, with its pictures switched off, and it is numbered.
+
 ## Licence
 
 MIT. See [LICENSE](LICENSE). The fonts are under the SIL Open Font License; their licences are in `public/fonts`. The icons of social networks are from Phosphor Icons (MIT).

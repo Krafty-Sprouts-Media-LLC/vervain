@@ -9,9 +9,9 @@ What is done, what is next, and what the owner decided.
 | Stage | What | State |
 |---|---|---|
 | 0 | The design, the name, the folder and these documents | Done, 24/12/2026 |
-| 1 | The frame of every page (side menu, phone bar, publisher's line, footer, top ad) and the article page | Built 24/12/2026, waiting for the owner to see it |
-| 2 | The front page: lead, newest, a layout for each section, the ad places | Next, on the owner's yes |
-| 3 | Section, all stories, writer, search, plain page and "page not found", with page numbers | |
+| 1 | The frame of every page (side menu, phone bar, publisher's line, footer, top ad) and the article page | Done, 24/12/2026 |
+| 2 | The front page: lead, newest, a layout for each section, the ad places | Built 24/12/2026, waiting for the owner to see it |
+| 3 | Section, all stories, writer, search, plain page and "page not found", with page numbers | Next, on the owner's yes |
 | 4 | Comments, password pages, error pages and the theme's settings | |
 | 5 | Checks on real content in every language, screenshots and version 0.1.0 | |
 
@@ -31,7 +31,9 @@ The design in `design/` is the fourth, and the one the owner approved. These are
 **Front page**
 
 - Every section shows. A section with a single story keeps it for its own place.
-- It ends with a button to all stories, not page numbers.
+- It ends with a button to more stories, not page numbers.
+- With nothing set up, the newest stories are grouped under their own sections, in the side menu's order. When the site places Featured posts cards in *Front page sections*, those are the sections instead, in the order placed.
+- No story shows twice. A section whose stories are all shown above keeps its newest one, so it never disappears.
 
 **Articles**
 
@@ -62,10 +64,11 @@ The design in `design/` is the fourth, and the one the owner approved. These are
 - **A story with no picture shows the first letter of its title,** or its number. The design shows Salusian's own S, which other sites don't have.
 - **A tall or small picture is shown whole.** The design only had wide ones.
 - **The word "Advertisement" stands above each ad,** because a real ad covers the grey box the design wrote it in.
+- **In a large place, a story with no picture is its title on a tint,** not a big empty block.
+- **The button says "More stories"** and leads to the older ones, because the newest are already on the page.
 - **The line about medical advice is a setting,** empty until the site writes one.
 
 ## Open
 
-- **Which sections the front page shows, and in what order.** Teme's way of choosing them has to be settled in stage 2.
 - **Dark mode.** The first Salusian demo had one; this design has none. The owner has not said either way.
 - **From the owner, for salusian.com:** its social addresses, the text of its About, Contact and policy pages, and its writers' names.
