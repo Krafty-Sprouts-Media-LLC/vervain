@@ -10,3 +10,5 @@ public/hot
 /design/
 # Pages of a real site, saved by tests/browser/sweep.mjs.
 /tests/browser/.saved/
+# The ZIP to upload in Teme's Add theme: a release's files, with its version in composer.json.
+/dist/
