@@ -2,7 +2,7 @@
 
 Written for the people who run a site. The newest version comes first.
 
-## 0.1.2 - not released
+## 0.1.2 - 27/12/2026
 
 - On older phones, such as an iPhone X, the top of the page is the same as on newer ones: a bar with a menu button, the name and a search button. The whole menu used to stand open above the page, with no buttons.
 - "A … publication" has even spaces when the site has no list of sister sites.
