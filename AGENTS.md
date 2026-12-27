@@ -22,7 +22,7 @@ A magazine theme for Teme (`krafty-sprouts/vervain`, code `vervain`), designed f
 | `assets/` | The sources of the stylesheet and the script |
 | `public/build/` | What `node build.mjs` writes. Committed, never edited by hand |
 | `tests/` | The checks, below. `dark.json` is a trial dark set, not part of the theme |
-| `screenshots/`, `icon.svg` | What Teme's directory and Settings › Design show |
+| `screenshots/`, `icon.png` | What Teme's directory and Settings › Design show. The directory takes no SVG, so the icon is drawn from `icon.svg`, at 512 by 512 |
 | `FINDINGS.md` | Teme's gaps, and things worth knowing |
 | `design/` | The approved design as working pages. Open `design/index.html` in a browser. **Not in the repository:** it holds a site's own articles, so git ignores it |
 

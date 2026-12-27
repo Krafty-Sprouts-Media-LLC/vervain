@@ -1,8 +1,9 @@
 {
     "name": "krafty-sprouts/vervain",
-    "description": "Vervain, a clear magazine theme for Teme, for sites about health",
+    "description": "Vervain, a calm magazine theme for Teme, for sites with several sections and one language or more",
     "type": "teme-theme",
     "license": "MIT",
     "authors": [{ "name": "Krafty Sprouts Media, LLC", "homepage": "https://kraftysprouts.com" }],
+    "support": { "issues": "https://github.com/Krafty-Sprouts-Media-LLC/vervain/issues" },
     "require": { "php": "^8.4" }
 }

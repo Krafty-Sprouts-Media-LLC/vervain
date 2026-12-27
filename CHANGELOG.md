@@ -2,6 +2,11 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.1.3 - not released yet
+
+- The description says what the theme suits: any magazine with several sections, not only one about health. Nothing changes on your pages.
+- The icon is a PNG picture, which Teme's directory can show.
+
 ## 0.1.2 - 27/12/2026
 
 - On older phones, such as an iPhone X, the top of the page is the same as on newer ones: a bar with a menu button, the name and a search button. The whole menu used to stand open above the page, with no buttons.
