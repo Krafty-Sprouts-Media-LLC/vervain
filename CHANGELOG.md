@@ -2,6 +2,11 @@
 
 Written for the people who run a site. The newest version comes first.
 
+## 0.1.2 - not released
+
+- On older phones, such as an iPhone X, the top of the page is the same as on newer ones: a bar with a menu button, the name and a search button. The whole menu used to stand open above the page, with no buttons.
+- "A … publication" has even spaces when the site has no list of sister sites.
+
 ## 0.1.1 - 24/12/2026
 
 - On a writer's page, the picture stays beside the name when the writer has said a lot about themselves. It used to drift down to the middle of the text.

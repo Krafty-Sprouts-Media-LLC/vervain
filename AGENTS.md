@@ -69,6 +69,8 @@ node tests/browser/sweep.mjs --draw   # draws 40 pages into tests/browser/.saved
 node tests/browser/sweep.mjs --kept   # looks at them, in under a minute; enough after a change to the styles
 ```
 
+Then `node tests/browser/old.mjs`: the phone menu in a browser with no popovers, such as Safari 16 on an iPhone X. A phone-sized window in a new Chrome is not an old phone, and a selector an old browser doesn't know drops its whole rule, so give a new one a rule of its own.
+
 Balafama's articles are all English. With `design/texts.json` there (a list of `lang`, `slug`, `title` and `html`, never committed), the preview gives them real articles: `?lang=de` for the page and its titles, `?text=the-slug` for one article.
 
 When a preview should have stopped, look for its port. A page can take longer than a quick request waits, so a request that fails proves nothing.

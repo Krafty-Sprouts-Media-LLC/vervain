@@ -13,6 +13,35 @@ menu?.addEventListener('toggle', (e) => {
     toSearch = false;
 });
 
+// A browser with no popovers, such as Safari on an iPhone X: the same buttons open and close the same menu.
+if (menu && !('popover' in HTMLElement.prototype)) {
+    const behind = document.querySelectorAll('.bar, .page');
+    let opener = null;
+    const set = (open) => {
+        menu.classList.toggle('open', open);
+        document.documentElement.classList.toggle('held', open);
+        for (const part of behind) part.inert = open;
+    };
+    const shut = () => {
+        if (!menu.classList.contains('open')) return;
+        set(false);
+        opener?.focus();
+    };
+    for (const button of document.querySelectorAll('.bar button'))
+        button.addEventListener('click', (e) => {
+            e.stopPropagation();
+            opener = button;
+            set(true);
+            (toSearch ? find : menu.querySelector('.menu-close'))?.focus();
+            toSearch = false;
+        });
+    menu.querySelector('.menu-close').addEventListener('click', shut);
+    addEventListener('click', (e) => !menu.contains(e.target) && shut());
+    addEventListener('keydown', (e) => e.key === 'Escape' && shut());
+    // Turned sideways or made wider, the menu stands beside the page and holds nothing back.
+    matchMedia('(min-width: 961px)').addEventListener('change', (e) => e.matches && set(false));
+}
+
 const sisters = document.querySelector('.publisher details');
 if (sisters) {
     addEventListener('click', (e) => {

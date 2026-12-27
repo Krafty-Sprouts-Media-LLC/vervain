@@ -19,7 +19,7 @@
                     </nav>
                 </details>
             @else
-                <p>{!! $line !!}</p>
+                <p><span>{!! $line !!}</span></p>
             @endif
         </div>
     </div>

@@ -1,7 +1,7 @@
 {{--
     The side menu: the site's name, the search, its sections, the languages this page can be read in and the follow
     icons. There is one copy. From 961px it is always in view; under that it is a popover the phone bar opens, which
-    the browser opens, closes on Escape or a tap outside, and gives the focus back from, with no script.
+    the browser opens, closes on Escape or a tap outside, and gives the focus back from, with no script. A browser too old for popovers has the script do the same.
 --}}
 @php
     $path = fn (?string $url): string => rtrim((string) parse_url((string) $url, PHP_URL_PATH), '/');

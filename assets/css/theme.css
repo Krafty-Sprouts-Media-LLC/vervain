@@ -476,17 +476,36 @@
             font-size: 0.9375rem;
         }
     }
-    /* A browser too old for popovers shows the menu under the bar. */
+    /* A browser too old for popovers, such as Safari on an iPhone X: the script opens the same menu. With no script, a
+       link in the bar shows it at the top of the page. */
+    .bar noscript a {
+        display: none;
+    }
     @supports not selector(:popover-open) {
         @media (max-width: 960px) {
             .menu {
-                position: static;
+                display: none;
+            }
+            .menu.open {
+                position: fixed;
+                z-index: 40;
+                display: flex;
+                flex-direction: column;
+                box-shadow: 0 0 0 100vmax var(--veil);
+            }
+            html.held {
+                overflow: hidden;
+            }
+            .menu:target:not(.open) {
+                display: block;
                 width: auto;
                 height: auto;
             }
-            .menu-head,
-            .bar button {
-                display: none;
+            .bar noscript a {
+                display: grid;
+                place-items: center;
+                min-width: 44px;
+                min-height: 44px;
             }
         }
     }
@@ -2021,10 +2040,13 @@
     @media (prefers-reduced-motion: reduce) {
         *,
         ::before,
-        ::after,
-        .menu:popover-open {
+        ::after {
             transition: none !important;
             animation: none !important;
+        }
+        /* Apart, because a browser that doesn't know a selector drops its whole rule. */
+        .menu:popover-open {
+            transition: none !important;
         }
     }
     @media print {
