@@ -15,7 +15,7 @@ What is done, what is next, and what the owner decided.
 | 4 | Comments, password pages, error pages and the theme's settings | Done, 24/12/2026 |
 | 5 | Checks on real content in every language, screenshots and version 0.1.0 | Done. 0.1.0 released 24/12/2026 on the owner's yes |
 
-**Listing it in Teme's directory** (temecms/directory, "Magazine and news") is prepared in 0.1.3, on the owner's yes of 27/12/2026. It waits for the iPhone X check, then the owner's yes to the release, then their yes to the pull request there.
+**Listing it in Teme's directory** (temecms/directory, "Magazine and news") was prepared in 0.1.3, released 29/12/2026 on the owner's yes. It waits for their yes to the pull request there.
 
 ## Decided
 

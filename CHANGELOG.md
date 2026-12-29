@@ -2,7 +2,7 @@
 
 Written for the people who run a site. The newest version comes first.
 
-## 0.1.3 - not released yet
+## 0.1.3 - 29/12/2026
 
 - The description says what the theme suits: any magazine with several sections, not only one about health. Nothing changes on your pages.
 - The icon is a PNG picture, which Teme's directory can show.
